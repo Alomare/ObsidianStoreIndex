@@ -157,6 +157,7 @@ def entry(repo, kit, verified):
         "version": version,
         "early": version.split(".")[0] == "0",
         "scope": m.get("scope", "unspecified"),
+        "secondary_scopes": [p.get("scope") for p in m.get("secondary_scopes") or m.get("parts") or [] if isinstance(p, dict) and p.get("scope") in ("client", "session")],
         "requires": m.get("requires", []),
         "options": len(m.get("options") or []),
         "option_list": [{"label": en(o.get("label")) or o.get("id", ""), "description": en(o.get("description")), "group": o.get("group")}
