@@ -10,7 +10,7 @@
    ],
    "verified": true,
    "description": "A library for [Obsidian](https://github.com/Alomare/ObsidianLauncher) mods on HELLDIVERS (2015). It gives other mods the game data by name, checked changes that can be undone, and ready actions. It does nothing by itself.\n\n## How to use\n\nObsidian API comes with Obsidian, in the Obsidian Kit. Mods that need it switch it on with them.\n\nTo build on it, list it in the `obsidian.json` of the mod:\n\n```json\n\"requires\": [\"obsidian.api\"]\n```\n\nThen ask for it in the script:\n\n```lua\nlocal api = obsidian.import(\"obsidian.api\")\n\nobsidian.keybind(\"panic\", function()\n  api.player.heal()\n  api.enemies.kill_near(20)\nend)\n```\n\nActions answer `true`, or `false` and a short reason such as `\"host_only\"`. A client mod can require the API and stay a client mod: it can read game data and use the interface, sound and event calls, and anything that changes the shared game answers `false, \"needs_session\"`.\n\n[REFERENCE.md](REFERENCE.md) has every call, with guides and recipes. A copy sits in the folder of the API in the Obsidian Kit, where an AI tool working on a mod can read it.\n\n## Known issues\n\n- Tested solo and offline, not yet with a second player.",
-   "version": "1.58.2",
+   "version": "1.59.0",
    "early": false,
    "scope": "library",
    "requires": [],
@@ -35,13 +35,19 @@
    "option_groups": [],
    "repo": "Alomare/ObsidianAPI",
    "stars": 0,
-   "downloads": 3144,
+   "downloads": 3169,
    "kit": true,
    "icon": "img/obsidian-api-icon-976df8f8d5.jpg",
    "banner": null,
-   "released": "2026-11-26",
+   "released": "2026-11-28",
    "added": "2026-10-30",
    "versions": [
+    {
+     "version": "1.59.0",
+     "date": "2026-11-28",
+     "channel": "stable",
+     "notes": "- Fixed: `api.stratagems.drop` with a plain `{ x, y, z }` position no longer closes the game.\n- Fixed: `api.enemies.spawn_entity`, `api.enemies.force_wave`, `api.world.explode` and `api.audio.play` turn a plain `{ x, y, z }` position into the game's vector, as the other calls do.\n- New: `api.game.vector(pos)` turns a plain `{ x, y, z }` table into the game's vector, and answers a vector as it is."
+    },
     {
      "version": "1.58.2",
      "date": "2026-11-26",
@@ -95,12 +101,6 @@
      "date": "2026-11-16",
      "channel": "stable",
      "notes": "- New: `api.mission.board(unit, reach)` takes a Helldiver aboard the landed shuttle from up to 4 metres off the door (the game alone asks for 1.9), through the boarding code of the game.\n- New: `bot:board` takes bots aboard from 4 metres by default, set with `opts.reach`.\n- New: `bot:fight` takes `secondary.only = \"armored\"` or `\"heavy\"`, for mech rockets kept for armored or heavy targets; `bot:armored(enemy)` and `bot:heavy(enemy)` answer the same test.\n- New: `bot:throw_satchel(pos)` throws one satchel charge at a point, charged to the distance.\n- New: `bot:fight` options for satchel charges: `satchel.every`, `satchel.max`, `satchel.distance` and `satchel.min`.\n- Fixed: a grenade order for a bot in a vehicle seat held the second trigger and fired the whole rocket rack of a Walker at once. A bot in a seat no longer throws grenades (`bot:throw_at` answers \"seated\").\n- Fixed: a bot fighting with a satchel charge threw every charge at once, straight down at the feet of the bot; each one now goes to the target, one at a time, never at a target nearer than 6 metres."
-    },
-    {
-     "version": "1.51.0",
-     "date": "2026-11-16",
-     "channel": "stable",
-     "notes": "- New: the Script Profiler option, off by default. Off, the Script Profiler has no page and measures nothing; on, the Script Profiler page still has Hidden.\n- New: the in-game window and the Script Profiler in Russian and Simplified Chinese; the Script Profiler texts come from the locales in every language.\n- Changed: the value field of a choice or number row takes the width of the widest value it can show, at most half the row, so the arrows stay put as the value changes.\n- Changed: `api.catalog.text` answers the name the game has in every language, Cyrillic and Chinese included."
     }
    ]
   },
@@ -113,7 +113,7 @@
    ],
    "verified": true,
    "description": "Small fixes for HELLDIVERS (2015), for the [Obsidian](https://github.com/Alomare/ObsidianLauncher) mod manager.\n\nObsidian Patches removes the black bars on wide screens, skips the intro, the login screen and the planet scans, speeds up the mission end, pauses the game in solo missions, and fixes the recoil and sprint animations.\n\n## How to use\n\nObsidian Patches comes with Obsidian, in the Obsidian Kit, switched on. Each fix is an option in Obsidian and takes effect at the next launch. Four of them can also be changed in game, under **Mods** in the pause menu, and apply at once.",
-   "version": "1.14.0",
+   "version": "1.14.1",
    "early": false,
    "scope": "client",
    "requires": [
@@ -190,13 +190,19 @@
    "option_groups": [],
    "repo": "Alomare/ObsidianPatches",
    "stars": 0,
-   "downloads": 1342,
+   "downloads": 1362,
    "kit": true,
    "icon": "img/obsidian-qol-icon-6bb7fca71d.jpg",
    "banner": null,
-   "released": "2026-11-23",
+   "released": "2026-11-28",
    "added": "2026-10-30",
    "versions": [
+    {
+     "version": "1.14.1",
+     "date": "2026-11-28",
+     "channel": "stable",
+     "notes": "- Fixed: **Expedite mission end** on Instant no longer stops with an error on the last screen after a completed mission, which switched the mod off and could close the game."
+    },
     {
      "version": "1.14.0",
      "date": "2026-11-23",
@@ -250,12 +256,6 @@
      "date": "2026-11-04",
      "channel": "stable",
      "notes": "- Changed: going online works again. 1.9.0 sent some of the game's network messages with one value too many, which ended the session after login and returned to the main menu, with Dynamic input switch on or off."
-    },
-    {
-     "version": "1.9.0",
-     "date": "2026-11-04",
-     "channel": "stable",
-     "notes": "- New: **Dynamic input switch**, off by default. With a keyboard and a gamepad connected, both control the first Helldiver and the button prompts follow the last one used; the gamepad joins as a second Helldiver only when its join button is held for 1.5 seconds, and the prompt reads HOLD instead of PRESS."
     }
    ]
   },
@@ -285,7 +285,7 @@
    "option_groups": [],
    "repo": "Alomare/ObsidianTrainer",
    "stars": 0,
-   "downloads": 1684,
+   "downloads": 1687,
    "kit": true,
    "icon": "img/obsidian-trainer-icon-717943693e.jpg",
    "banner": null,
@@ -440,7 +440,7 @@
    "option_groups": [],
    "repo": "Alomare/HD1-BetterHUD",
    "stars": 2,
-   "downloads": 653,
+   "downloads": 656,
    "kit": false,
    "icon": "img/alomare-betterhud-icon-f8848148c9.jpg",
    "banner": "img/alomare-betterhud-banner-249c90315b.jpg",
@@ -680,7 +680,7 @@
    "option_groups": [],
    "repo": "Alomare/HD1-EnhancedVisuals",
    "stars": 0,
-   "downloads": 396,
+   "downloads": 399,
    "kit": false,
    "icon": "img/alomare-enhancedvisuals-icon-1f9486e80a.jpg",
    "banner": "img/alomare-enhancedvisuals-banner-8479c5978f.jpg",
@@ -1058,7 +1058,7 @@
    ],
    "repo": "Alomare/HD1-EyesOfLiberty",
    "stars": 2,
-   "downloads": 741,
+   "downloads": 746,
    "kit": false,
    "icon": "img/alomare-eyesofliberty-icon-c0e5f7be9b.jpg",
    "banner": "img/alomare-eyesofliberty-banner-076933b3cf.jpg",
@@ -1450,7 +1450,7 @@
    ],
    "repo": "Alomare/HD1-CustomCrosshair",
    "stars": 1,
-   "downloads": 210,
+   "downloads": 212,
    "kit": false,
    "icon": "img/alomare-customcrosshair-icon-5505107ee9.jpg",
    "banner": "img/alomare-customcrosshair-banner-2ad3b014c3.jpg",
@@ -1592,7 +1592,7 @@
    "option_groups": [],
    "repo": "Alomare/HD1-SharedResupply",
    "stars": 0,
-   "downloads": 117,
+   "downloads": 119,
    "kit": false,
    "icon": "img/alomare-sharedresupply-icon-4189ebab04.jpg",
    "banner": "img/alomare-sharedresupply-banner-b02b0ba6d4.jpg",
@@ -1665,7 +1665,7 @@
    "option_groups": [],
    "repo": "Alomare/HD1-Stims",
    "stars": 1,
-   "downloads": 127,
+   "downloads": 131,
    "kit": false,
    "icon": "img/alomare-stims-icon-2b77c4ec7d.jpg",
    "banner": "img/alomare-stims-banner-7dcee03c58.jpg",
@@ -1716,7 +1716,7 @@
    "option_groups": [],
    "repo": "bbbEXE/Rank-Cap-500",
    "stars": 1,
-   "downloads": 37,
+   "downloads": 38,
    "kit": false,
    "icon": "img/rank-cap-500-icon-068ab55e2a.jpg",
    "banner": null,
