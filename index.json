@@ -35,7 +35,7 @@
    "option_groups": [],
    "repo": "Alomare/ObsidianAPI",
    "stars": 0,
-   "downloads": 3318,
+   "downloads": 3354,
    "kit": true,
    "icon": "img/obsidian-api-icon-976df8f8d5.jpg",
    "banner": null,
@@ -113,7 +113,7 @@
    ],
    "verified": true,
    "description": "Small fixes for HELLDIVERS (2015), for the [Obsidian](https://github.com/Alomare/ObsidianLauncher) mod manager.\n\nObsidian Patches removes the black bars on wide screens, skips the intro, the login screen and the planet scans, speeds up the mission end, pauses the game in solo missions, and fixes the recoil and sprint animations.\n\n## How to use\n\nObsidian Patches comes with Obsidian, in the Obsidian Kit, switched on. Each fix is an option in Obsidian and takes effect at the next launch. Four of them can also be changed in game, under **Mods** in the pause menu, and apply at once.",
-   "version": "1.14.1",
+   "version": "1.14.2",
    "early": false,
    "scope": "client",
    "requires": [
@@ -190,13 +190,19 @@
    "option_groups": [],
    "repo": "Alomare/ObsidianPatches",
    "stars": 0,
-   "downloads": 1506,
+   "downloads": 1570,
    "kit": true,
    "icon": "img/obsidian-qol-icon-6bb7fca71d.jpg",
    "banner": null,
-   "released": "2026-11-28",
+   "released": "2026-11-30",
    "added": "2026-10-30",
    "versions": [
+    {
+     "version": "1.14.2",
+     "date": "2026-11-30",
+     "channel": "stable",
+     "notes": "- Fixed: **Borderless white frame fix** no longer makes the game wait every 60 frames, up to a whole frame with the frame rate capped (about 31 ms at 30 FPS)."
+    },
     {
      "version": "1.14.1",
      "date": "2026-11-28",
@@ -250,12 +256,6 @@
      "date": "2026-11-04",
      "channel": "stable",
      "notes": "- Changed: **Widescreen fixes** also puts the mission's objective list in the top right corner of the screen and dialogue boxes (the ship's characters, briefings) at the left edge, instead of inside the 16:9 middle.\n- Changed: **Widescreen fixes** also moves the galaxy map's planet panel, the planet's reward and mission panels to the screen's edges, and stretches the galaxy map's scanline overlay across the whole screen."
-    },
-    {
-     "version": "1.9.1",
-     "date": "2026-11-04",
-     "channel": "stable",
-     "notes": "- Changed: going online works again. 1.9.0 sent some of the game's network messages with one value too many, which ended the session after login and returned to the main menu, with Dynamic input switch on or off."
     }
    ]
   },
@@ -285,7 +285,7 @@
    "option_groups": [],
    "repo": "Alomare/ObsidianTrainer",
    "stars": 0,
-   "downloads": 1694,
+   "downloads": 1702,
    "kit": true,
    "icon": "img/obsidian-trainer-icon-717943693e.jpg",
    "banner": null,
@@ -439,8 +439,8 @@
    ],
    "option_groups": [],
    "repo": "Alomare/HD1-BetterHUD",
-   "stars": 2,
-   "downloads": 675,
+   "stars": 3,
+   "downloads": 681,
    "kit": false,
    "icon": "img/alomare-betterhud-icon-f8848148c9.jpg",
    "banner": "img/alomare-betterhud-banner-249c90315b.jpg",
@@ -680,7 +680,7 @@
    "option_groups": [],
    "repo": "Alomare/HD1-EnhancedVisuals",
    "stars": 0,
-   "downloads": 421,
+   "downloads": 429,
    "kit": false,
    "icon": "img/alomare-enhancedvisuals-icon-1f9486e80a.jpg",
    "banner": "img/alomare-enhancedvisuals-banner-8479c5978f.jpg",
@@ -741,7 +741,7 @@
    ],
    "verified": true,
    "description": "A third person camera for HELLDIVERS (2015), for the [Obsidian](https://github.com/Alomare/ObsidianLauncher) mod manager. Formerly Unleashed Camera, and before that Integrated Third Person: remove either one when installing this mod. Based on [Third Person Camera (HD2 Style)](https://github.com/yukiorsrs/third-person-camera-helldivers) by **yukiorsrs**, rebuilt with permission from the author so other mods keep working beside it.\n\nThe camera follows the Helldiver over the shoulder on foot, in vehicles and on the ship. Shots go where the weapon points, and the weapon swings onto the crosshair while aiming or firing. Until then, the crosshair shows where the weapon points. Grenades and stratagems go where the crosshair points.\n\nThe view reaches farther, and the sky over the level is filled in. On screen:\n\n- A ring around the crosshair warns of nearby enemies.\n- A bar shows where hits come from, and the screen edges flash red when the Helldiver is hurt.\n- A compass at the top shows the way to objectives found on the map.\n- Off-screen stratagem beacons and allies show at the screen edge. Downed allies show in red.\n- A dashed line shows where a held grenade or stratagem ball would fly.\n\nThe ping key marks enemies, objectives, dropped support weapons or a spot on the ground for the squad. After a death, the camera stays on the body, then follows a living ally until the Helldiver is back. After extraction, it rides the shuttle out.\n\nThird Person Camera replaces 28 game scripts, so mods that change the same parts of the game stop working with it. Eyes of Liberty replaces none: every change is a hook through Obsidian.\n\n## How to use\n\n**F8** switches between the top-down camera and third person. **H** swaps shoulders. **F** pings what the crosshair is on. The keys can be changed in Obsidian.\n\nOn gamepads, the right stick turns the camera and holding the left trigger aims. While aiming, the reload button throws grenades. Tapping the right stick swaps shoulders. While the death cam follows allies, left and right click switch between them.\n\n## Playing with others\n\nThe camera and everything on screen work in any lobby. 5 session features change the game for the whole lobby:\n\n- Ballistics revamp: every weapon reaches far, with damage falling off past the normal range of the weapon.\n- Far enemy detection.\n- Free movement.\n- Increased throw range.\n- Patrols stay in view.\n\nThese run only when every player runs Obsidian with the same mods, and switch off when anyone else joins. With all 5 off, the mod counts as a client mod.\n\nPings show only for teammates with the mod. Nothing goes to the game chat.\n\n## Known issues\n\n- Local co-op players share one screen, so the camera goes back to top-down while a second local player is in, and comes back after.\n- The mod stays off while Third Person Camera, Unleashed Camera or Integrated Third Person is installed.\n\nFirst person is in development, for separate beta versions.\n\nMod authors can read the camera state through `obsidian.import(\"alomare.eyesofliberty\")`: `active()`, `mode()`, `crosshair()` and `shoulder()`.",
-   "version": "1.2.2",
+   "version": "1.2.3",
    "early": false,
    "scope": "session",
    "requires": [
@@ -1058,13 +1058,19 @@
    ],
    "repo": "Alomare/HD1-EyesOfLiberty",
    "stars": 2,
-   "downloads": 802,
+   "downloads": 835,
    "kit": false,
    "icon": "img/alomare-eyesofliberty-icon-c0e5f7be9b.jpg",
    "banner": "img/alomare-eyesofliberty-banner-076933b3cf.jpg",
-   "released": "2026-11-26",
+   "released": "2026-11-30",
    "added": "2026-11-11",
    "versions": [
+    {
+     "version": "1.2.3",
+     "date": "2026-11-30",
+     "channel": "stable",
+     "notes": "- Fixed: With the frame rate capped, the Helldiver no longer slips back for a frame now and then while moving. The view was sometimes drawn one frame ahead.\n- Fixed: With Weapon ergonomics on, the crosshair no longer uses the way the Helldiver faced one frame earlier. It stays closer to the middle while turning, most of all at low frame rates.\n- New: The compass shows where to take suitcases and escorts, as the map does: grey until a suitcase is carried or an escort is under way, then white.\n- Changed: Compass icons have the colors of the map. Completed objectives and an extraction that isn't available yet are grey, and failed objectives are red. Objectives not found yet stay hidden.\n- Changed: White compass icons are drawn over grey and red ones, and the arrows at the ends of the compass point only to white icons and map markers."
+    },
     {
      "version": "1.2.2",
      "date": "2026-11-26",
@@ -1118,12 +1124,6 @@
      "date": "2026-11-20",
      "channel": "stable",
      "notes": "- Changed: Eyes of Liberty leaves Early Access.\n- New: Releases also go to the Nexus Mods page.\n\n\n- Changed: Unleashed Camera is now Eyes of Liberty, under the id alomare.eyesofliberty. Remove Unleashed Camera when installing it: while Unleashed Camera or Integrated Third Person is installed, Eyes of Liberty stays off.\n- New: Death cam, on by default. When the Helldiver dies, the camera stays on the body, or where the body was once the game removes it, until the Helldiver drops in again or the mission ends. With allies alive, the camera moves to one of them after 4 seconds. Left and right click switch between allies, and the mouse turns the camera.\n- Changed: after a death in a squad, the Hellpod camera also rides down with the reinforced Helldiver.\n- Removed: first person, which moves to separate beta versions."
-    },
-    {
-     "version": "0.16.0",
-     "date": "2026-11-20",
-     "channel": "stable",
-     "notes": "- New: Pings on ammo boxes, blue with the Resupply icon, and on research samples, white with the sample icon.\n- New: An enemy ping also plays one of the stratagem arrow sounds.\n- Changed: A ping goes to an objective only within 5 m of it, down from 12 m.\n- Changed: Ping markers out of view keep to the screen edges as the markers of allies do.\n- Changed: The ping diamond is 15 percent smaller, and the line has a thin outline. The pulse up the line is gone, and markers no longer fade while the crosshair is on them.\n- Fixed: Weapon follows aim no longer snaps back to the plain pose when looking far down."
     }
    ]
   },
@@ -1450,7 +1450,7 @@
    ],
    "repo": "Alomare/HD1-CustomCrosshair",
    "stars": 1,
-   "downloads": 223,
+   "downloads": 225,
    "kit": false,
    "icon": "img/alomare-customcrosshair-icon-5505107ee9.jpg",
    "banner": "img/alomare-customcrosshair-banner-2ad3b014c3.jpg",
@@ -1540,7 +1540,7 @@
    "option_groups": [],
    "repo": "Alomare/HD1-HelldiversArcade",
    "stars": 1,
-   "downloads": 97,
+   "downloads": 98,
    "kit": false,
    "icon": null,
    "banner": null,
@@ -1592,7 +1592,7 @@
    "option_groups": [],
    "repo": "Alomare/HD1-SharedResupply",
    "stars": 0,
-   "downloads": 126,
+   "downloads": 129,
    "kit": false,
    "icon": "img/alomare-sharedresupply-icon-4189ebab04.jpg",
    "banner": "img/alomare-sharedresupply-banner-b02b0ba6d4.jpg",
@@ -1665,7 +1665,7 @@
    "option_groups": [],
    "repo": "Alomare/HD1-Stims",
    "stars": 1,
-   "downloads": 139,
+   "downloads": 140,
    "kit": false,
    "icon": "img/alomare-stims-icon-2b77c4ec7d.jpg",
    "banner": "img/alomare-stims-banner-7dcee03c58.jpg",
@@ -1716,7 +1716,7 @@
    "option_groups": [],
    "repo": "bbbEXE/Rank-Cap-500",
    "stars": 1,
-   "downloads": 41,
+   "downloads": 43,
    "kit": false,
    "icon": "img/rank-cap-500-icon-068ab55e2a.jpg",
    "banner": null,
