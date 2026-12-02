@@ -35,7 +35,7 @@
    "option_groups": [],
    "repo": "Alomare/ObsidianAPI",
    "stars": 0,
-   "downloads": 3388,
+   "downloads": 3392,
    "kit": true,
    "icon": "img/obsidian-api-icon-976df8f8d5.jpg",
    "banner": null,
@@ -190,7 +190,7 @@
    "option_groups": [],
    "repo": "Alomare/ObsidianPatches",
    "stars": 0,
-   "downloads": 1615,
+   "downloads": 1620,
    "kit": true,
    "icon": "img/obsidian-qol-icon-6bb7fca71d.jpg",
    "banner": null,
@@ -1058,7 +1058,7 @@
    ],
    "repo": "Alomare/HD1-EyesOfLiberty",
    "stars": 2,
-   "downloads": 872,
+   "downloads": 877,
    "kit": false,
    "icon": "img/alomare-eyesofliberty-icon-c0e5f7be9b.jpg",
    "banner": "img/alomare-eyesofliberty-banner-076933b3cf.jpg",
@@ -1628,7 +1628,7 @@
    ],
    "verified": true,
    "description": "The stims from HELLDIVERS 2, adapted to HELLDIVERS. Each Helldiver carries up to 2 stims by default (1 to 4 with the Maximum stim count option) and starts every drop and respawn with a full set. Ammo boxes give 2. Helldivers with full weapons can still pick up an ammo box for the stims.\n\nPress V to stim. Helldivers raise the left fist and stab the injector into the neck, standing, moving or prone. Each stim gives 4 seconds of endless stamina and 60 health per second, up to full health. Knockdowns, reloads, throws and melee attacks cancel the motion before the stim takes effect. Helldivers move at aiming speed during the injection, and the screen edges glow light blue while the stim lasts. The next stim can start once the 4 seconds are over. With no stims left, \"Out of stims!\" shows over the Helldiver.\n\nBy default, you can stim while downed to get back up and heal.\n\nStims also grant status effect immunity for their duration: no fire, poison, stun, slow or confusion, and any already on are cleared. Slows from water, snow and carried objectives still apply.\n\nPassive health regeneration is off, so health comes back through stims and other healing. The Autoinjector perk keeps the extra regeneration either way.\n\nThe loadout card shows a syringe next to the weapon, with one charge per stim. Charges are spent from the needle down. Other players see every stim and the stim count of every Helldiver.\n\n## Requirements\n\n- Obsidian API 1.57.0 or later.\n- Every player in the lobby needs the mod, with the same version and options.\n\n## Options\n\n| Option | Default | What it does |\n|---|---|---|\n| Maximum stim count | 2 | Stims each Helldiver carries and starts with (1 to 4). |\n| Preserve passive healing | Off | Keeps the slow health regeneration of the game. The Autoinjector perk bonus stays either way. |\n| Status effect immunity | On | No status effects while a stim lasts, except slows from water, snow and carried objectives. |\n| Allow downed stim | On | Downed Helldivers can stim to get back up and heal. |\n| Stim sound volume | 0.7 | Volume of the stim sound. Stims of other players nearby play quieter. |\n| Use a stim (key) | V | The stim key. |\n\n## Notes\n\n- The stim sound plays through Windows, so the volume settings of the game don't change it.\n- Other players see stims about 1 second late.",
-   "version": "1.0.0",
+   "version": "1.0.1",
    "early": false,
    "scope": "session",
    "requires": [
@@ -1669,9 +1669,15 @@
    "kit": false,
    "icon": "img/alomare-stims-icon-2b77c4ec7d.jpg",
    "banner": "img/alomare-stims-banner-7dcee03c58.jpg",
-   "released": "2026-11-22",
+   "released": "2026-12-02",
    "added": "2026-11-21",
    "versions": [
+    {
+     "version": "1.0.1",
+     "date": "2026-12-02",
+     "channel": "stable",
+     "notes": "- Fixed: With the stamina perk, stamina no longer drains again after a stim ends.\n- Fixed: The charges of the syringe on the loadout card are all the same height, for every maximum of stims."
+    },
     {
      "version": "1.0.0",
      "date": "2026-11-22",
