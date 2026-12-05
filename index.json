@@ -10,7 +10,7 @@
    ],
    "verified": true,
    "description": "A library for [Obsidian](https://github.com/Alomare/ObsidianLauncher) mods on HELLDIVERS (2015). It gives other mods the game data by name, checked changes that can be undone, and ready actions. It does nothing by itself.\n\n## How to use\n\nObsidian API comes with Obsidian, in the Obsidian Kit. Mods that need it switch it on with them.\n\nTo build on it, list it in the `obsidian.json` of the mod:\n\n```json\n\"requires\": [\"obsidian.api\"]\n```\n\nThen ask for it in the script:\n\n```lua\nlocal api = obsidian.import(\"obsidian.api\")\n\nobsidian.keybind(\"panic\", function()\n  api.player.heal()\n  api.enemies.kill_near(20)\nend)\n```\n\nActions answer `true`, or `false` and a short reason such as `\"host_only\"`. A client mod can require the API and stay a client mod: it can read game data and use the interface, sound and event calls, and anything that changes the shared game answers `false, \"needs_session\"`.\n\n[REFERENCE.md](REFERENCE.md) has every call, with guides and recipes. A copy sits in the folder of the API in the Obsidian Kit, where an AI tool working on a mod can read it.\n\n## Known issues\n\n- Tested solo and offline, not yet with a second player.",
-   "version": "1.59.0",
+   "version": "1.60.0",
    "early": false,
    "scope": "library",
    "requires": [],
@@ -35,13 +35,19 @@
    "option_groups": [],
    "repo": "Alomare/ObsidianAPI",
    "stars": 0,
-   "downloads": 3515,
+   "downloads": 3578,
    "kit": true,
    "icon": "img/obsidian-api-icon-976df8f8d5.jpg",
    "banner": null,
-   "released": "2026-11-28",
+   "released": "2026-12-05",
    "added": "2026-10-30",
    "versions": [
+    {
+     "version": "1.60.0",
+     "date": "2026-12-05",
+     "channel": "stable",
+     "notes": "- Changed: Rows of the in-game window now give names 70% of the width and line values up in one column, so steppers, sliders and fields have the same width on every row.\n- Changed: Text too long for the space now scrolls back and forth instead of being cut with dots: row names, values, headings, page titles and the page list."
+    },
     {
      "version": "1.59.0",
      "date": "2026-11-28",
@@ -95,12 +101,6 @@
      "date": "2026-11-17",
      "channel": "stable",
      "notes": "- Fixed: a hidden stratagem that nothing can replace in a loadout stays in the slot. Taking it out moved the later picks up and left the last slot empty, which other players saw as a missing stratagem."
-    },
-    {
-     "version": "1.52.0",
-     "date": "2026-11-16",
-     "channel": "stable",
-     "notes": "- New: `api.mission.board(unit, reach)` takes a Helldiver aboard the landed shuttle from up to 4 metres off the door (the game alone asks for 1.9), through the boarding code of the game.\n- New: `bot:board` takes bots aboard from 4 metres by default, set with `opts.reach`.\n- New: `bot:fight` takes `secondary.only = \"armored\"` or `\"heavy\"`, for mech rockets kept for armored or heavy targets; `bot:armored(enemy)` and `bot:heavy(enemy)` answer the same test.\n- New: `bot:throw_satchel(pos)` throws one satchel charge at a point, charged to the distance.\n- New: `bot:fight` options for satchel charges: `satchel.every`, `satchel.max`, `satchel.distance` and `satchel.min`.\n- Fixed: a grenade order for a bot in a vehicle seat held the second trigger and fired the whole rocket rack of a Walker at once. A bot in a seat no longer throws grenades (`bot:throw_at` answers \"seated\").\n- Fixed: a bot fighting with a satchel charge threw every charge at once, straight down at the feet of the bot; each one now goes to the target, one at a time, never at a target nearer than 6 metres."
     }
    ]
   },
@@ -112,91 +112,153 @@
     "Obsidian"
    ],
    "verified": true,
-   "description": "Small fixes for HELLDIVERS (2015), for the [Obsidian](https://github.com/Alomare/ObsidianLauncher) mod manager.\n\nObsidian Patches removes the black bars on wide screens, skips the intro, the login screen and the planet scans, speeds up the mission end, pauses the game in solo missions, and fixes the recoil and sprint animations.\n\n## How to use\n\nObsidian Patches comes with Obsidian, in the Obsidian Kit, switched on. Each fix is an option in Obsidian and takes effect at the next launch. Four of them can also be changed in game, under **Mods** in the pause menu, and apply at once.",
-   "version": "1.14.2",
+   "description": "Small fixes for HELLDIVERS (2015), for the [Obsidian](https://github.com/Alomare/ObsidianLauncher) mod manager.\n\nObsidian Patches removes the black bars on wide screens, skips the intro, the login screen and the planet scans, speeds up the mission end, pauses the game in solo missions, and fixes the recoil and sprint animations and the laser beams left hanging in the air. Accessibility options make gamepads easier on touch screens and handhelds, for player 1 or every local player: sprint and fire at the edge of the sticks, driving with one stick, and stratagem codes on the right stick.\n\n## How to use\n\nObsidian Patches comes with Obsidian, in the Obsidian Kit, switched on. Each fix is an option in Obsidian and takes effect at the next launch. All of them but **Skip intro** and **Skip login screen** can also be changed in game, under **Mods** in the pause menu, and apply at once.",
+   "version": "1.15.0",
    "early": false,
    "scope": "client",
    "requires": [
     "obsidian.api"
    ],
-   "options": 13,
+   "options": 20,
    "option_list": [
-    {
-     "label": "Widescreen fixes",
-     "description": "No black bars on screens wider than 16:9, dialogue boxes and galaxy map panels at the real edges of the screen, and the objective list halfway out toward the right edge.",
-     "group": null
-    },
-    {
-     "label": "Expedite mission end",
-     "description": "Faster gives each results screen about a second. Instant skips to the last one. Rewards are saved either way.",
-     "group": null
-    },
     {
      "label": "Skip intro",
      "description": "No logos or intro video at launch.",
-     "group": null
+     "group": "skips"
     },
     {
      "label": "Skip login screen",
      "description": "Starts on the ship, still online. With a gamepad connected, the first press on the title screen picks the player 1 controls; without one, keyboard and mouse.",
-     "group": null
+     "group": "skips"
     },
     {
      "label": "Skip war briefs",
      "description": "Hides the war briefs on the ship and the galaxy map, at login and as the war moves. The end of a war still plays.",
-     "group": null
+     "group": "skips"
     },
     {
      "label": "Skip planet scanning",
      "description": "No planet discovery animation after a liberation or a new sector.",
-     "group": null
+     "group": "skips"
+    },
+    {
+     "label": "Expedite mission end",
+     "description": "Faster gives each results screen about a second. Instant skips to the last one. Rewards are saved either way.",
+     "group": "skips"
     },
     {
      "label": "Dynamic solo pause",
      "description": "With a single player in the mission, the pause menu freezes the game, even in a public or friends-only lobby. The game resumes as soon as someone joins.",
-     "group": null
+     "group": "quality_of_life"
     },
     {
      "label": "Aim cursor always visible",
      "description": "On PC, the cursor keeps the aiming look at all times, instead of dimming between shots.",
-     "group": null
+     "group": "quality_of_life"
     },
     {
      "label": "Toggle minimap",
      "description": "The map key opens the minimap and keeps it open until pressed again, instead of only while held.",
-     "group": null
+     "group": "quality_of_life"
     },
     {
-     "label": "Weapon recoil animation fix",
-     "description": "Every weapon taken in hand plays the matching recoil animation, whatever was in hand before.",
-     "group": null
-    },
-    {
-     "label": "Sprint pose fix",
-     "description": "Sprinting right after getting up from a dive shows the normal running pose, instead of an upper body stuck until the sprint starts over.",
-     "group": null
-    },
-    {
-     "label": "Rumbler echo fix",
-     "description": "A Rumbler burst plays the firing sound and flash once, without a second shot with no shell about a second later.",
-     "group": null
+     "label": "Widescreen fixes",
+     "description": "No black bars on screens wider than 16:9, dialogue boxes and galaxy map panels at the real edges of the screen, and the objective list halfway out toward the right edge.",
+     "group": "window_fixes"
     },
     {
      "label": "Borderless white frame fix",
      "description": "In borderless fullscreen, the thin white line around the screen goes, and the picture fills the whole screen.",
-     "group": null
+     "group": "window_fixes"
+    },
+    {
+     "label": "Weapon recoil animation fix",
+     "description": "Every weapon taken in hand plays the matching recoil animation, whatever was in hand before.",
+     "group": "gameplay_fixes"
+    },
+    {
+     "label": "Sprint pose fix",
+     "description": "Sprinting right after getting up from a dive shows the normal running pose, instead of an upper body stuck until the sprint starts over.",
+     "group": "gameplay_fixes"
+    },
+    {
+     "label": "Rumbler echo fix",
+     "description": "A Rumbler burst plays the firing sound and flash once, without a second shot with no shell about a second later.",
+     "group": "gameplay_fixes"
+    },
+    {
+     "label": "Sticky laser beams",
+     "description": "The beams of the LAS-16 Sickle and LAS-13 Trident start at the barrel while the shooter moves, instead of hanging in the air where the shot left.",
+     "group": "gameplay_fixes"
+    },
+    {
+     "label": "Single-fire Patriot missile",
+     "description": "In the Patriot exosuit, each press of the missile button fires one missile, instead of the whole pod while held.",
+     "group": "gameplay_fixes"
+    },
+    {
+     "label": "Apply to all local players",
+     "description": "When on, the options below apply to every local player on a gamepad. When off, only to player 1.",
+     "group": "accessibility"
+    },
+    {
+     "label": "Left stick edge sprint",
+     "description": "On gamepads, the left stick pushed all the way sprints. Easing off stops the sprint.",
+     "group": "accessibility"
+    },
+    {
+     "label": "Right stick edge fire",
+     "description": "On gamepads, the right stick pushed all the way holds fire: on foot, at vehicle guns, and in the Bastion with One stick driving on. In exosuits, the Obsidian fires both autocannons, the Lumberer fires the flamethrower from 70% of a full tilt and the cannon at the edge, and the Patriot fires the minigun, plus one missile for each quick flick to the edge and back.",
+     "group": "accessibility"
+    },
+    {
+     "label": "One stick driving",
+     "description": "On gamepads, the left stick drives the APC, HAV, Hammer and Bastion: up and down to accelerate and reverse, left and right to turn.",
+     "group": "accessibility"
+    },
+    {
+     "label": "Right stick stratagems",
+     "description": "On gamepads, while the stratagem button is held, each flick of the right stick enters one arrow of the code.",
+     "group": "accessibility"
     }
    ],
-   "option_groups": [],
+   "option_groups": [
+    {
+     "id": "skips",
+     "label": "Skips"
+    },
+    {
+     "id": "quality_of_life",
+     "label": "Quality of Life"
+    },
+    {
+     "id": "window_fixes",
+     "label": "Window Fixes"
+    },
+    {
+     "id": "gameplay_fixes",
+     "label": "Gameplay Fixes"
+    },
+    {
+     "id": "accessibility",
+     "label": "Accessibility"
+    }
+   ],
    "repo": "Alomare/ObsidianPatches",
    "stars": 0,
-   "downloads": 1766,
+   "downloads": 1829,
    "kit": true,
    "icon": "img/obsidian-qol-icon-6bb7fca71d.jpg",
    "banner": null,
-   "released": "2026-11-30",
+   "released": "2026-12-05",
    "added": "2026-10-30",
    "versions": [
+    {
+     "version": "1.15.0",
+     "date": "2026-12-05",
+     "channel": "stable",
+     "notes": "- Changed: The options now sit in five groups in Obsidian: Skips, Quality of Life, Window Fixes, Gameplay Fixes and Accessibility. The pause menu Mods page shows the same groups with Obsidian API 1.58.0 and newer, and now lists every option but **Skip intro** and **Skip login screen**, which act only at launch.\n- New: **Apply to all local players**, off by default. The Accessibility options apply to every local player on a gamepad instead of player 1 alone. Bots are left out.\n- New: **Left stick edge sprint**, off by default. On gamepads, pushing the left stick all the way sprints, and easing off stops the sprint.\n- New: **Right stick edge fire**, off by default. On gamepads, pushing the right stick all the way holds fire, on foot and at vehicle guns. In exosuits, the Obsidian fires both autocannons, the Lumberer fires the flamethrower from 70% of a full tilt and the cannon at the edge, and the Patriot fires the minigun, plus one missile for each quick flick to the edge and back.\n- New: **One stick driving**, off by default. On gamepads, the left stick alone drives the APC, HAV, Hammer and Bastion: up and down to accelerate and reverse, left and right to turn.\n- New: **Right stick stratagems**, off by default. On gamepads, while the stratagem button is held, each flick of the right stick enters one arrow of the code.\n- New: **Sticky laser beams**, on by default. The beams of the LAS-16 Sickle and LAS-13 Trident now start at the barrel while the shooter moves. Before, they hung in the air where the shot left. With another mod that moves these beams loaded, the fix stays off.\n- New: **Single-fire Patriot missile**, off by default. In the Patriot exosuit, each press of the missile button fires one missile. Before, holding the button emptied the pod in about a second.\n- Changed: **Borderless white frame fix** now stays off when another mod with a window fix of the same kind is loaded, so the two no longer change the window in turn."
+    },
     {
      "version": "1.14.2",
      "date": "2026-11-30",
@@ -250,12 +312,6 @@
      "date": "2026-11-04",
      "channel": "stable",
      "notes": "- Changed: with **Dynamic input switch** on, logging in reaches the ship again. The join a gamepad's press asks for waited for the hold, and so did the request that adds the first player when a session starts, which left the ship without a Helldiver and returned to the main menu. Only the press waits now."
-    },
-    {
-     "version": "1.10.0",
-     "date": "2026-11-04",
-     "channel": "stable",
-     "notes": "- Changed: **Widescreen fixes** also puts the mission's objective list in the top right corner of the screen and dialogue boxes (the ship's characters, briefings) at the left edge, instead of inside the 16:9 middle.\n- Changed: **Widescreen fixes** also moves the galaxy map's planet panel, the planet's reward and mission panels to the screen's edges, and stretches the galaxy map's scanline overlay across the whole screen."
     }
    ]
   },
@@ -268,7 +324,7 @@
    ],
    "verified": true,
    "description": "An in-game menu for HELLDIVERS (2015) that changes the character, weapons, stratagems, enemies, missions and game data, for the [Obsidian](https://github.com/Alomare/ObsidianLauncher) mod manager.\n\nMissions add nothing to the save while the Trainer is on, and it stays out of the Galactic War. It offers only the base game and owned DLC.\n\n## How to use\n\n1. Switch on Obsidian Trainer in the Mods tab. [Obsidian API](https://github.com/Alomare/ObsidianAPI) turns on with it.\n2. Deploy, then start the game.\n3. Press **F6** to open the menu. The key can be changed in the Keys tab of Obsidian API.\n\nThe Obsidian Trainer page in the Wiki of Obsidian lists every key and page.",
-   "version": "1.16.1",
+   "version": "1.17.0",
    "early": false,
    "scope": "session",
    "requires": [
@@ -285,13 +341,19 @@
    "option_groups": [],
    "repo": "Alomare/ObsidianTrainer",
    "stars": 0,
-   "downloads": 1756,
+   "downloads": 1814,
    "kit": true,
    "icon": "img/obsidian-trainer-icon-717943693e.jpg",
    "banner": null,
-   "released": "2026-11-16",
+   "released": "2026-12-05",
    "added": "2026-10-30",
    "versions": [
+    {
+     "version": "1.17.0",
+     "date": "2026-12-05",
+     "channel": "stable",
+     "notes": "- Changed: Merged the Weapons and Vehicles pages into one Gear page.\n- Changed: Moved Lives, Infinite respawns, Auto-respawn and No game over from Mission to Player.\n- Changed: Moved the rows that spawn enemies, groups, waves, encounters and patrols from Enemies to Spawn, and the explosion rows from World to Spawn. Spawn no longer repeats the flare rows of Stratagems.\n- New: Added Immunities to Player, which keep chosen kinds of status effects off the player through respawns.\n- New: Added Clear status effects to Player, which ends every status effect at once.\n- New: Added Sprint speed to Player.\n- New: Added Extra perk to Gear, which adds perks on top of the one worn, and Remove extra perks.\n- New: Added Status at the cursor to Enemies, which puts a status effect on the enemies under the mouse cursor.\n- New: Added Missile at the cursor to Spawn, which drops a homing missile of Close Air Support or the Commando."
+    },
     {
      "version": "1.16.1",
      "date": "2026-11-16",
@@ -345,12 +407,6 @@
      "date": "2026-11-04",
      "channel": "stable",
      "notes": "- Changed: **Field of view**, **Camera distance** and **Camera angle** reset to the game's own values for the current screen, on the ship as in missions. They reset to a mission's values before, which left the ship's camera wrong."
-    },
-    {
-     "version": "1.9.1",
-     "date": "2026-11-04",
-     "channel": "stable",
-     "notes": "- Changed: a new image beside the mod in Obsidian's mod list."
     }
    ]
   },
@@ -440,7 +496,7 @@
    "option_groups": [],
    "repo": "Alomare/HD1-BetterHUD",
    "stars": 3,
-   "downloads": 704,
+   "downloads": 706,
    "kit": false,
    "icon": "img/alomare-betterhud-icon-f8848148c9.jpg",
    "banner": "img/alomare-betterhud-banner-249c90315b.jpg",
@@ -680,7 +736,7 @@
    "option_groups": [],
    "repo": "Alomare/HD1-EnhancedVisuals",
    "stars": 1,
-   "downloads": 459,
+   "downloads": 465,
    "kit": false,
    "icon": "img/alomare-enhancedvisuals-icon-1f9486e80a.jpg",
    "banner": "img/alomare-enhancedvisuals-banner-8479c5978f.jpg",
@@ -1063,7 +1119,7 @@
    ],
    "repo": "Alomare/HD1-EyesOfLiberty",
    "stars": 2,
-   "downloads": 971,
+   "downloads": 995,
    "kit": false,
    "icon": "img/alomare-eyesofliberty-icon-c0e5f7be9b.jpg",
    "banner": "img/alomare-eyesofliberty-banner-076933b3cf.jpg",
@@ -1455,7 +1511,7 @@
    ],
    "repo": "Alomare/HD1-CustomCrosshair",
    "stars": 1,
-   "downloads": 233,
+   "downloads": 235,
    "kit": false,
    "icon": "img/alomare-customcrosshair-icon-5505107ee9.jpg",
    "banner": "img/alomare-customcrosshair-banner-2ad3b014c3.jpg",
@@ -1545,7 +1601,7 @@
    "option_groups": [],
    "repo": "Alomare/HD1-HelldiversArcade",
    "stars": 1,
-   "downloads": 127,
+   "downloads": 130,
    "kit": false,
    "icon": null,
    "banner": null,
@@ -1603,7 +1659,7 @@
    "option_groups": [],
    "repo": "Alomare/HD1-SharedResupply",
    "stars": 0,
-   "downloads": 137,
+   "downloads": 138,
    "kit": false,
    "icon": "img/alomare-sharedresupply-icon-4189ebab04.jpg",
    "banner": "img/alomare-sharedresupply-banner-b02b0ba6d4.jpg",
@@ -1676,7 +1732,7 @@
    "option_groups": [],
    "repo": "Alomare/HD1-Stims",
    "stars": 1,
-   "downloads": 187,
+   "downloads": 192,
    "kit": false,
    "icon": "img/alomare-stims-icon-2b77c4ec7d.jpg",
    "banner": "img/alomare-stims-banner-7dcee03c58.jpg",
