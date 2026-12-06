@@ -6,11 +6,15 @@ The list of mods the **STORE** tab of [Obsidian](https://github.com/Alomare/Obsi
 
 | File | What it holds |
 |---|---|
-| `mods.json` | The repositories in the Store: `kit` for the Obsidian Kit, `mods` for the rest, `verified`, the GitHub accounts whose mods carry the Obsidian Verified tag, and `private`, mods in early access from private repositories. Edited by hand. |
+| `mods.json` | `admins`, the GitHub accounts that review submissions, `verified`, the accounts whose mods carry the Obsidian Verified tag, `kit`, the repositories of the Obsidian Kit, and `private`, mods in early access from private repositories. Edited by hand. |
+| `approved.json` | The submitted repositories in the Store, by GitHub repository id (`repo` is only a reminder of the name). |
+| `blocked.json` | Submitted repositories kept out of the Store and out of the review, the same way. |
 | `index.json` | Built from the releases. Do not edit. |
+| `pending.json` | Submissions waiting for review, with the problems the checks found. Built with `index.json`. |
 | `img/` | The icon and the thumbnail of each mod, built with `index.json`. |
 | `tools/build.py` | The build. |
-| `tools/validate.py` | The checks on a pull request that adds a mod (`tools/test_validate.py` tests the text rules and the change rules). |
+| `tools/validate.py` | The checks on submitted repositories (`tools/test_validate.py` tests the text rules). |
+| `tools/notify.py` | Keeps the Pending submissions issue in step with `pending.json`. |
 
 ## How the index is built
 
@@ -20,7 +24,7 @@ The list of mods the **STORE** tab of [Obsidian](https://github.com/Alomare/Obsi
 - From `dev`, else `main`, else the release, so they can change between releases: the description in `obsidian.json`, `README.md` (the text of the mod page, without the sections about installing, building, tests, credits and the license, and without pictures), the icon the manifest names and `thumbnail.jpg`.
 - The notes of the last ten releases, with the date and the channel (stable, beta and others, from the tag).
 
-The workflow in `.github/workflows/build.yml` runs the build every hour, on a change to `mods.json` or the build, and when started by hand, and commits only what changed.
+The workflow in `.github/workflows/build.yml` runs the build every hour, on a change to `mods.json`, `approved.json`, `blocked.json` or the build, and when started by hand, and commits only what changed.
 
 To build by hand: `pip install pillow`, then `python tools/build.py`. The build uses `GITHUB_TOKEN` when it is set, else the token of the GitHub CLI.
 
@@ -35,20 +39,19 @@ A mod in the Store needs a public GitHub repository, not a fork and not archived
 
 ## Submitting a mod
 
-Mods are submitted from Obsidian: **STORE** tab, **Submit a mod**, while signed in to GitHub. Obsidian checks the repository first, then opens a pull request that appends the repository to `mods` in `mods.json`.
+Mods are submitted from Obsidian: **STORE** tab, **Submit a mod**, while signed in to GitHub. Obsidian checks the repository first, then adds the `obsidian-hd1-mod` topic to it. Adding the topic on GitHub by hand submits the repository the same way. Removing the topic withdraws a submission that is still waiting.
 
-The workflow in `.github/workflows/validate.yml` runs `tools/validate.py` on the pull request. The checks run from the base branch, and the pull request fails unless:
+Each build searches GitHub for public repositories with the topic, leaves out those in `approved.json`, `blocked.json` and the Kit, and runs `tools/validate.py` on the rest. The result goes to `pending.json` and to the Pending submissions issue, which mentions the admins when a new submission arrives and closes when none is left. The checks find a problem when:
 
-- The only change is repositories appended to `mods`. Changes to `kit`, `verified` and `private` are made by the maintainer only.
-- Each added repository exists, is public, is not a fork or archived, is not listed yet, and belongs to the author of the pull request. For a repository of an organization, membership is checked by hand.
-- The newest stable release meets the requirements above, and the manifest in the ZIP parses and declares a scope.
-- The mod id is not used by another mod in the Store. Ids starting with `obsidian.` are reserved for the Obsidian Kit.
-- Every mod in `requires` is in the Store.
-- The name, the summary and the README read as text: not too short or too long, no placeholders, no keyboard mashing, no long runs of one letter, not all capitals. The rules are the same as in Obsidian.
+- The repository is private, a fork or archived.
+- The newest stable release does not meet the requirements above, or the manifest in the ZIP does not parse or declares no scope.
+- The mod id is used by another mod in the Store. Ids starting with `obsidian.` are reserved for the Obsidian Kit.
+- A mod in `requires` is not in the Store.
+- The name, the summary or the README do not read as text: too short or too long, placeholders, keyboard mashing, long runs of one letter, all capitals. The rules are the same as in Obsidian.
 
-The maintainer then reviews the pull request and merges it. The next build adds the mod to `index.json`.
+Admins review submissions in Obsidian (**Account**, **Review**), which adds the repository to `approved.json` or `blocked.json`. Editing the two files by hand works the same way. A push to either file starts a build. Approving takes write access to this repository as well as a place in `admins`.
 
-To run the checks by hand: `python tools/validate.py --base <mods.json of the base branch> --author <GitHub login>`, which reads `mods.json` and `index.json` of this folder.
+To check repositories by hand: `python tools/validate.py owner/name`.
 
 ## Early access
 
@@ -76,11 +79,14 @@ The build checks each entry (`repo` is `owner/name`, `id` follows the id rule of
 | `early` | The version starts with `0.` |
 | `scope`, `requires`, `options` | From `obsidian.json`; `options` is the count. |
 | `repo` | `owner/name` on GitHub. |
+| `repo_id` | The id of the repository on GitHub. |
 | `stars` | The stars of the repository on GitHub, at the time of the build. |
 | `downloads` | Downloads of every asset of every published release, added up at the time of the build. |
 | `kit` | In the Obsidian Kit. |
 | `icon`, `banner` | Paths in this repository, or null. |
 | `versions` | `version`, `date`, `channel`, `notes`, newest first. |
+
+`admins` copies `admins` from `mods.json`, for the Review tab of Obsidian.
 
 `private`, present when `mods.json` lists early access mods, is a list of `repo`, `id`, `name`, `summary`, `scope` (copied from `mods.json`) and `verified`.
 

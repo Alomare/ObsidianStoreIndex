@@ -23,6 +23,7 @@ from PIL import Image
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 IMG = os.path.join(ROOT, "img")
 FORMAT = 1
+TOPIC = "obsidian-hd1-mod"  # the GitHub topic that submits a repository (core/src/submit.rs TOPIC)
 VERSIONS = 10  # releases listed for each mod
 ICON = (256, 256)
 BANNER = (1280, 720)
@@ -207,23 +208,102 @@ def early_access(items, public_ids, verified):
     return out
 
 
+def load(name, default):
+    path = os.path.join(ROOT, name)
+    if not os.path.exists(path):
+        return default
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def write(name, value):
+    with open(os.path.join(ROOT, name), "w", encoding="utf-8", newline="\n") as f:
+        json.dump(value, f, ensure_ascii=False, indent=1)
+        f.write("\n")
+
+
+def listed_ids(items, name):
+    """The repository ids of approved.json or blocked.json, checked."""
+    if not isinstance(items, list):
+        raise SystemExit(f"{name}: not a list")
+    out = []
+    for i, p in enumerate(items):
+        if not isinstance(p, dict) or not isinstance(p.get("id"), int):
+            raise SystemExit(f"{name}[{i}]: needs a numeric id")
+        out.append(p["id"])
+    return out
+
+
+def submissions(skip):
+    """The public repositories carrying the Store topic, minus the repository ids in `skip`. Search
+    leaves out forks; archived repositories are left out here."""
+    out, page = [], 1
+    while True:
+        found = api(f"/search/repositories?q=topic:{TOPIC}+archived:false&sort=updated&per_page=100&page={page}") or {}
+        items = found.get("items") or []
+        out += [r for r in items if r["id"] not in skip and not r.get("private")]
+        if len(items) < 100 or page >= 10:
+            return out
+        page += 1
+
+
 def main():
-    src = json.load(open(os.path.join(ROOT, "mods.json"), encoding="utf-8"))
+    src = load("mods.json", {})
+    approved = listed_ids(load("approved.json", []), "approved.json")
+    blocked = listed_ids(load("blocked.json", []), "blocked.json")
+    old = {m.get("repo_id") or m["repo"].lower(): m for m in load("index.json", {}).get("mods", [])}
     os.makedirs(IMG, exist_ok=True)
     # Obsidian Verified goes by the GitHub account that owns the repository, which only that account can
     # publish from; the authors in obsidian.json are written by the mod and prove nothing.
     verified = {o.lower() for o in src.get("verified", [])}
-    mods = [entry(r, True, verified) for r in src["kit"]] + [entry(r, False, verified) for r in src["mods"]]
-    ids = [m["id"] for m in mods]
-    if len(set(ids)) != len(ids):
-        raise SystemExit("two repositories give the same mod id")
-    private = early_access(src.get("private") or [], set(ids), verified)
-    index = {"format": FORMAT, "mods": mods}
+    mods, ids, seen = [], set(), set()
+
+    def add(info, kit):
+        repo = info["full_name"]
+        try:
+            m = entry(repo, kit, verified)
+        except (Exception, SystemExit) as e:  # noqa: BLE001 - one broken mod must not empty the Store
+            m = old.get(info["id"]) or old.get(repo.lower())
+            print(f"warning: {repo}: {e}; {'kept the last build' if m else 'left out'}", file=sys.stderr)
+            if not m:
+                return
+        if m["id"] in ids:
+            print(f"warning: {repo}: the id {m['id']} is already used; left out", file=sys.stderr)
+            return
+        m["repo_id"] = info["id"]
+        ids.add(m["id"])
+        seen.add(info["id"])
+        mods.append(m)
+
+    for r in src.get("kit", []):
+        info = api(f"/repos/{r}")
+        if not info:
+            raise SystemExit(f"{r}: the Kit repository is missing")
+        add(info, True)
+    # Approved repositories go by id, so a renamed or moved repository stays listed and a new repository
+    # under an old name gains nothing.
+    for rid in approved:
+        info = api(f"/repositories/{rid}")
+        if not info or info.get("private") or info["id"] in seen or rid in blocked:
+            print(f"warning: approved repository {rid} is missing, private, blocked or listed twice; left out", file=sys.stderr)
+            continue
+        add(info, False)
+    private = early_access(src.get("private") or [], ids, verified)
+    index = {"format": FORMAT, "admins": src.get("admins", []), "mods": mods}
     if private:
         index["private"] = private
-    with open(os.path.join(ROOT, "index.json"), "w", encoding="utf-8", newline="\n") as f:
-        json.dump(index, f, ensure_ascii=False, indent=1)
-        f.write("\n")
+    write("index.json", index)
+    # Submissions waiting for review, each checked as validate.py does, for the review panel of Obsidian
+    # and the pending issue (tools/notify.py).
+    import validate
+    validate.TOKEN = TOKEN
+    listed = {m["repo"].lower() for m in mods}
+    pending = []
+    for r in submissions(seen | set(blocked)):
+        problems, warnings = validate.check_repo(r["full_name"], listed, ids)
+        pending.append({"id": r["id"], "repo": r["full_name"], "owner": r["owner"]["login"],
+                        "updated": (r.get("pushed_at") or "")[:10] or None, "problems": problems, "warnings": warnings})
+    write("pending.json", pending)
     used = {os.path.basename(p) for m in mods for p in (m["icon"], m["banner"]) if p}
     for f in os.listdir(IMG):
         if f not in used:

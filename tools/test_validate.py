@@ -3,7 +3,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from validate import diff_problems, readme_words, text_problem  # noqa: E402
+from validate import readme_words, text_problem  # noqa: E402
 
 
 def eq(got, want, what):
@@ -37,24 +37,6 @@ def test_readme_words():
     w = readme_words(md)
     assert "Title" in w and "See the wiki for more." in w, w
     assert "https" not in w and "local x" not in w and "img/a.png" not in w, w
-
-
-def test_diff():
-    base = {"verified": ["Alomare"], "kit": ["Alomare/ObsidianAPI"], "mods": ["Alomare/A", "Alomare/B"]}
-    head = dict(base, mods=base["mods"] + ["someone/C"])
-    eq(diff_problems(base, head), ([], ["someone/C"]), "append")
-    problems, added = diff_problems(base, dict(base, mods=["Alomare/B", "Alomare/A", "someone/C"]))
-    assert problems and not added, "reorder"
-    problems, added = diff_problems(base, dict(base, mods=["Alomare/A", "someone/C"]))
-    assert problems and not added, "remove"
-    problems, _ = diff_problems(base, dict(base, kit=base["kit"] + ["someone/C"]))
-    assert any("kit" in p for p in problems), "kit change"
-    problems, _ = diff_problems(base, dict(head, verified=["Alomare", "someone"]))
-    assert any("verified" in p for p in problems), "verified change"
-    problems, _ = diff_problems(base, dict(head, private=[]))
-    assert any("private" in p for p in problems), "private added"
-    problems, _ = diff_problems(base, base)
-    assert problems, "nothing added"
 
 
 if __name__ == "__main__":

@@ -1,12 +1,12 @@
-# Checks a pull request that adds mods to the Store. Obsidian runs the same checks before it opens the
-# pull request (core/src/submit.rs in the Launcher), but a pull request can come from anywhere, so the
-# index checks again. Keep text_problem and readme_words identical to the Rust ones.
+# Checks repositories submitted to the Store. Obsidian runs the same checks before it adds the topic
+# (core/src/submit.rs in the Launcher), but the topic can be added from anywhere, so the build checks
+# each pending repository again for the review (tools/build.py, pending.json). Keep text_problem and
+# readme_words identical to the Rust ones.
 #
-#   python tools/validate.py --base <base mods.json> --author <login>
-#       [--head <pr mods.json>] [--index <index.json>] [--files <list of changed files>]
+#   python tools/validate.py owner/name [owner/name ...]
 #
-# --head defaults to mods.json in this repository and --index to index.json here. Uses GITHUB_TOKEN when
-# set, else `gh auth token`. Exits 1 with the list of problems, also written to $GITHUB_STEP_SUMMARY.
+# Reads index.json of this folder for the ids in use. Uses GITHUB_TOKEN when set, else `gh auth token`.
+# Exits 1 when a repository has problems.
 import argparse
 import io
 import json
@@ -104,28 +104,6 @@ def en(v):
     if isinstance(v, dict):
         return v.get("en") or next(iter(v.values()), "") or ""
     return v if isinstance(v, str) else ""
-
-
-def diff_problems(base, head):
-    """Problems with the change from base to head mods.json, and the repositories appended to `mods`."""
-    problems = []
-    if not isinstance(head, dict):
-        return ["mods.json is not a JSON object"], []
-    for key in sorted(set(base) | set(head)):
-        if key == "mods":
-            continue
-        if base.get(key) != head.get(key):
-            problems.append(f"`{key}` changed: only the maintainer edits it")
-    old, new = base.get("mods") or [], head.get("mods")
-    if not isinstance(new, list) or not all(isinstance(r, str) for r in new):
-        return problems + ["`mods` must be a list of repository names"], []
-    if new[:len(old)] != old:
-        problems.append("entries of `mods` were changed, removed or reordered: only appending is allowed")
-        return problems, []
-    added = new[len(old):]
-    if not added:
-        problems.append("no repository was added to `mods`")
-    return problems, added
 
 
 def token():
@@ -242,8 +220,8 @@ def text_problems(name, summary, readme):
     return problems
 
 
-def check_repo(repo, author, listed, index_ids):
-    """Problems and warnings for one added repository."""
+def check_repo(repo, listed, index_ids):
+    """Problems and warnings for one submitted repository."""
     problems, warnings = [], []
     if not REPO.match(repo):
         return [f"`{repo}` is not owner/name"], warnings
@@ -263,9 +241,7 @@ def check_repo(repo, author, listed, index_ids):
     if info.get("archived"):
         problems.append("the repository is archived")
     if (info.get("owner") or {}).get("type") == "Organization":
-        warnings.append(f"organization repository ({owner}): check membership by hand")
-    elif owner.lower() != author.lower():
-        problems.append(f"the repository belongs to {owner}, not to the author of the pull request ({author})")
+        warnings.append(f"organization repository ({owner})")
     rel = api(f"/repos/{full}/releases/latest")
     if not rel:
         return problems + ["no stable release"], warnings
@@ -303,66 +279,32 @@ def check_repo(repo, author, listed, index_ids):
     return problems, warnings
 
 
-def report(general, per_repo):
-    """Markdown report and whether everything passed."""
-    lines, ok = [], not general
-    for p in general:
-        lines.append(f"- {p}")
-    for repo, (problems, warnings) in per_repo.items():
-        ok = ok and not problems
-        lines.append(f"\n### {repo}: {'problems' if problems else 'passed'}")
-        lines += [f"- {p}" for p in problems]
-        lines += [f"- Warning: {w}" for w in warnings]
-    head = "## Store submission: passed" if ok else "## Store submission: failed"
-    return head + "\n\n" + "\n".join(lines).strip() + "\n", ok
-
-
 def load(path):
     with open(path, encoding="utf-8-sig") as f:
         return json.load(f)
 
 
+def index_ids(index):
+    return {m["id"] for m in index.get("mods", [])} | {p["id"] for p in index.get("private", [])}
+
+
 def main(argv=None):
     global TOKEN
-    ap = argparse.ArgumentParser(description="Checks a pull request that adds mods to the Store.")
-    ap.add_argument("--base", required=True, help="mods.json of the base branch")
-    ap.add_argument("--head", default=os.path.join(ROOT, "mods.json"), help="mods.json of the pull request")
-    ap.add_argument("--index", default=os.path.join(ROOT, "index.json"), help="index.json of the base branch")
-    ap.add_argument("--author", required=True, help="GitHub login of the pull request author")
-    ap.add_argument("--files", help="file listing the paths the pull request changes, one per line")
+    ap = argparse.ArgumentParser(description="Checks repositories submitted to the Store.")
+    ap.add_argument("repos", nargs="+", help="owner/name")
     a = ap.parse_args(argv)
     TOKEN = token()
-
-    general = []
-    if a.files:
-        with open(a.files, encoding="utf-8") as f:
-            other = [p.strip() for p in f if p.strip() and p.strip() != "mods.json"]
-        if other:
-            general.append("the pull request changes files other than mods.json: " + ", ".join(other))
-    base = load(a.base)
-    try:
-        head = load(a.head)
-    except ValueError as e:
-        head = None
-        general.append(f"mods.json does not parse: {e}")
-    per_repo = {}
-    if head is not None:
-        problems, added = diff_problems(base, head)
-        general += problems
-        if len(set(r.lower() for r in added)) != len(added):
-            general.append("the same repository is added twice")
-        if not problems:
-            index = load(a.index)
-            index_ids = {m["id"] for m in index.get("mods", [])} | {p["id"] for p in index.get("private", [])}
-            listed = {r.lower() for r in (base.get("kit") or []) + (base.get("mods") or [])}
-            for repo in added:
-                per_repo[repo] = check_repo(repo, a.author, listed, index_ids)
-    text, ok = report(general, per_repo)
-    print(text)
-    summary = os.environ.get("GITHUB_STEP_SUMMARY")
-    if summary:
-        with open(summary, "a", encoding="utf-8", newline="\n") as f:
-            f.write(text)
+    index = load(os.path.join(ROOT, "index.json"))
+    listed = {m["repo"].lower() for m in index.get("mods", [])}
+    ok = True
+    for repo in a.repos:
+        problems, warnings = check_repo(repo, listed, index_ids(index))
+        ok = ok and not problems
+        print(f"{repo}: {'problems' if problems else 'passed'}")
+        for p in problems:
+            print(f"  - {p}")
+        for w in warnings:
+            print(f"  - warning: {w}")
     return 0 if ok else 1
 
 

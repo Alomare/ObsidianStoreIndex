@@ -1,5 +1,8 @@
 {
  "format": 1,
+ "admins": [
+  "Alomare"
+ ],
  "mods": [
   {
    "id": "obsidian.api",
@@ -13,6 +16,7 @@
    "version": "1.60.0",
    "early": false,
    "scope": "library",
+   "secondary_scopes": [],
    "requires": [],
    "options": 3,
    "option_list": [
@@ -35,7 +39,7 @@
    "option_groups": [],
    "repo": "Alomare/ObsidianAPI",
    "stars": 0,
-   "downloads": 3624,
+   "downloads": 3627,
    "kit": true,
    "icon": "img/obsidian-api-icon-976df8f8d5.jpg",
    "banner": null,
@@ -102,7 +106,8 @@
      "channel": "stable",
      "notes": "- Fixed: a hidden stratagem that nothing can replace in a loadout stays in the slot. Taking it out moved the later picks up and left the last slot empty, which other players saw as a missing stratagem."
     }
-   ]
+   ],
+   "repo_id": 1440240071
   },
   {
    "id": "obsidian.qol",
@@ -116,6 +121,7 @@
    "version": "1.15.0",
    "early": false,
    "scope": "client",
+   "secondary_scopes": [],
    "requires": [
     "obsidian.api"
    ],
@@ -246,7 +252,7 @@
    ],
    "repo": "Alomare/ObsidianPatches",
    "stars": 0,
-   "downloads": 1874,
+   "downloads": 1878,
    "kit": true,
    "icon": "img/obsidian-qol-icon-6bb7fca71d.jpg",
    "banner": null,
@@ -313,7 +319,8 @@
      "channel": "stable",
      "notes": "- Changed: with **Dynamic input switch** on, logging in reaches the ship again. The join a gamepad's press asks for waited for the hold, and so did the request that adds the first player when a session starts, which left the ship without a Helldiver and returned to the main menu. Only the press waits now."
     }
-   ]
+   ],
+   "repo_id": 1440240587
   },
   {
    "id": "obsidian.trainer",
@@ -327,6 +334,7 @@
    "version": "1.17.0",
    "early": false,
    "scope": "session",
+   "secondary_scopes": [],
    "requires": [
     "obsidian.api"
    ],
@@ -341,7 +349,7 @@
    "option_groups": [],
    "repo": "Alomare/ObsidianTrainer",
    "stars": 0,
-   "downloads": 1858,
+   "downloads": 1862,
    "kit": true,
    "icon": "img/obsidian-trainer-icon-717943693e.jpg",
    "banner": null,
@@ -408,7 +416,8 @@
      "channel": "stable",
      "notes": "- Changed: **Field of view**, **Camera distance** and **Camera angle** reset to the game's own values for the current screen, on the ship as in missions. They reset to a mission's values before, which left the ship's camera wrong."
     }
-   ]
+   ],
+   "repo_id": 1440240306
   },
   {
    "id": "alomare.betterhud",
@@ -422,6 +431,7 @@
    "version": "1.18.0",
    "early": false,
    "scope": "client",
+   "secondary_scopes": [],
    "requires": [
     "obsidian.api"
    ],
@@ -563,7 +573,8 @@
      "channel": "stable",
      "notes": "- Removed the black outline around the player health bars. The grey frame stays."
     }
-   ]
+   ],
+   "repo_id": 1443798686
   },
   {
    "id": "alomare.photomode",
@@ -577,6 +588,7 @@
    "version": "1.6.4",
    "early": false,
    "scope": "client",
+   "secondary_scopes": [],
    "requires": [
     "obsidian.api"
    ],
@@ -658,7 +670,8 @@
      "channel": "stable",
      "notes": "- Fixed mouse look, which was upside down. The cursor hides while looking.\n- Changed the ship music to keep playing through the pause.\n- Fixed the fog with a sky showing, which now reaches past the dome. A sky that cannot show writes the reason to the log.\n- Changed the screen dust layer to off by default.\n- Added markers with handles to drag placed lights, a three-point rig that lights the Helldiver, focus on the point under the cursor with a double click, and lens presets from 14 to 200 mm.\n- Changed the panel to open at the bottom right and to move, resize and scale, with icon tabs, a reset button and plainer labels.\n- Changed the key guide to a tidy box."
     }
-   ]
+   ],
+   "repo_id": 1445134279
   },
   {
    "id": "alomare.enhancedvisuals",
@@ -672,6 +685,7 @@
    "version": "1.1.3",
    "early": false,
    "scope": "client",
+   "secondary_scopes": [],
    "requires": [
     "obsidian.api"
    ],
@@ -785,7 +799,8 @@
      "channel": "stable",
      "notes": "- New: Ambient light, in the manner of the Ambient Light shader for ReShade: deeper dark tones and a wide, soft glow around lit areas, Subtle or Strong.\n- New: Ambient occlusion, a pass the game ships but never runs, now on with a new shader: darker light where surfaces meet, Subtle or Strong, on ambient light or on all daylight.\n- New: Sharpening after anti-aliasing, Normal or Strong.\n- New: Shadow resolution: the sun shadow map at 4096 or 8192, past the 2048 of the Graphics menu.\n- New: Shadow distance: sun shadows reach 35 m or 60 m from the camera instead of about 20 m.\n- New: Shadow edges: Soft and Softer sun shadow edges, at every shadow resolution.\n- New: Render scale: the scene at 1.5 or 2 times the screen resolution, scaled down before the HUD.\n- New: Model detail distance: models keep the most detailed version two or four times farther from the camera.\n- New: Screen dust: the dust that drifts across the picture on most planets is off by default, with an option to bring it back.\n- New: F9 switches between Enhanced Visuals and the original look of the game, to compare."
     }
-   ]
+   ],
+   "repo_id": 1449111765
   },
   {
    "id": "alomare.eyesofliberty",
@@ -800,6 +815,15 @@
    "version": "1.2.4",
    "early": false,
    "scope": "session",
+   "secondary_scopes": [
+    "client",
+    "session",
+    "session",
+    "session",
+    "session",
+    "session",
+    "session"
+   ],
    "requires": [
     "obsidian.api"
    ],
@@ -1119,7 +1143,7 @@
    ],
    "repo": "Alomare/HD1-EyesOfLiberty",
    "stars": 2,
-   "downloads": 1015,
+   "downloads": 1017,
    "kit": false,
    "icon": "img/alomare-eyesofliberty-icon-c0e5f7be9b.jpg",
    "banner": "img/alomare-eyesofliberty-banner-076933b3cf.jpg",
@@ -1186,7 +1210,8 @@
      "channel": "stable",
      "notes": "- Fixed: The top-down view kept the longer throws and weapon range of the third-person view.\n- Fixed: A gamepad turns the view while another window is in front, so split-screen tools such as Nucleus Co-op work for every player.\n\n\n- Changed: on a gamepad in third person, holding the left trigger aims, and the right stick only turns the camera. While aiming, the reload button throws grenades instead of reloading."
     }
-   ]
+   ],
+   "repo_id": 1452973821
   },
   {
    "id": "alomare.customcrosshair",
@@ -1200,6 +1225,7 @@
    "version": "1.0.1",
    "early": false,
    "scope": "client",
+   "secondary_scopes": [],
    "requires": [
     "obsidian.api"
    ],
@@ -1578,7 +1604,8 @@
      "channel": "stable",
      "notes": "- New: Idle length and Aiming length set how long each line is, 8 pixels by default. Circles, brackets and the chevron grow with it.\n- Changed: new default look. Idle is a faint white circle 3 pixels thick; aiming is a white cross 3 pixels thick with a thin outline and a soft shadow; hit marks are white and kill marks red, with no outline. Settings already saved stay as they are.\n- Changed: in third person with Integrated Third Person 0.4.2 or later, the aiming crosshair also shows while fire or a throw is held, as in the top-down view."
     }
-   ]
+   ],
+   "repo_id": 1452974053
   },
   {
    "id": "alomare.arcade",
@@ -1592,6 +1619,7 @@
    "version": "0.1.2",
    "early": true,
    "scope": "expansion",
+   "secondary_scopes": [],
    "requires": [
     "obsidian.api",
     "alomare.betterhud"
@@ -1626,7 +1654,8 @@
      "channel": "stable",
      "notes": "- Changed: Helldivers Arcade is in Early Access, and the version numbers start again from 0.1.0. Installs of 1.3.0 or older are not offered this version as an update: remove the mod and install it again from the Store."
     }
-   ]
+   ],
+   "repo_id": 1442101413
   },
   {
    "id": "alomare.sharedresupply",
@@ -1640,6 +1669,7 @@
    "version": "1.2.0",
    "early": false,
    "scope": "session",
+   "secondary_scopes": [],
    "requires": [
     "obsidian.api"
    ],
@@ -1684,7 +1714,8 @@
      "channel": "stable",
      "notes": "- New: shared Resupply mission stratagem, carried by every player.\n- New: Resupply drops four ammunition boxes.\n- New: 180 second cooldown shared by the squad, kept by players who join mid-mission.\n- New: standard Resupply removed from the Arsenal and loadouts, with the Preserve vanilla Resupply option to keep it."
     }
-   ]
+   ],
+   "repo_id": 1449594802
   },
   {
    "id": "alomare.stims",
@@ -1698,6 +1729,7 @@
    "version": "1.0.1",
    "early": false,
    "scope": "session",
+   "secondary_scopes": [],
    "requires": [
     "obsidian.api"
    ],
@@ -1732,7 +1764,7 @@
    "option_groups": [],
    "repo": "Alomare/HD1-Stims",
    "stars": 1,
-   "downloads": 195,
+   "downloads": 196,
    "kit": false,
    "icon": "img/alomare-stims-icon-2b77c4ec7d.jpg",
    "banner": "img/alomare-stims-banner-7dcee03c58.jpg",
@@ -1763,7 +1795,8 @@
      "channel": "stable",
      "notes": "- New: Stims: up to three per Helldiver by default, a full set on each drop and respawn, two more from each ammo box.\n- New: Maximum stim count option, from one to four.\n- New: A stim key (V by default) raises the left fist and stabs the injector into the neck, then gives four seconds of endless stamina and 60 health a second.\n- New: Stims work standing, moving and prone.\n- New: Allow downed stim option, on by default: a downed Helldiver can use a stim to get back up and heal.\n- New: Passive health regeneration is off, so health comes back through stims and other healing. The Preserve passive healing option keeps it.\n- New: The Helldiver moves at aiming speed while the injection plays.\n- New: Another stim can start three seconds after the last one took effect, which restarts the four seconds.\n- New: The screen edges glow light blue while a stim lasts, and a small spark shows at the stab.\n- New: \"Out of stims!\" shows over the Helldiver when the key finds none left, in the game language.\n- New: A syringe on the loadout card shows the stims each player carries, one charge per stim, spent from the needle down.\n- New: Other players see each stim and hear it nearby.\n- New: Stim sound volume option."
     }
-   ]
+   ],
+   "repo_id": 1466317748
   },
   {
    "id": "rank-cap-500",
@@ -1777,6 +1810,7 @@
    "version": "1.6.6",
    "early": false,
    "scope": "client",
+   "secondary_scopes": [],
    "requires": [],
    "options": 1,
    "option_list": [
@@ -1802,7 +1836,8 @@
      "channel": "stable",
      "notes": "Rank Cap 500 v1.6.6 for HELLDIVERS 1 (Obsidian Mod Manager).\n\n**EN:** Raises the maximum rank from 50 to 500. All 450 new ranks have their own title and badge in English and Russian, a gentler XP curve and a configurable mission XP multiplier (3x by default). Install the zip in Obsidian Mod Manager, enable the mod and press Deploy.\n\n**RU:** Повышает максимальный ранг с 50 до 500. У всех 450 новых рангов свои звания и значки на английском и русском языках, более мягкая кривая опыта и настраиваемый множитель опыта за миссии (по умолчанию 3x). Добавьте архив в Obsidian Mod Manager, включите мод и нажмите Deploy."
     }
-   ]
+   ],
+   "repo_id": 1468678734
   }
  ]
 }
