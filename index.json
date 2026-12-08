@@ -39,7 +39,7 @@
    "option_groups": [],
    "repo": "Alomare/ObsidianAPI",
    "stars": 0,
-   "downloads": 3699,
+   "downloads": 3747,
    "kit": true,
    "icon": "img/obsidian-api-icon-976df8f8d5.jpg",
    "banner": null,
@@ -118,14 +118,14 @@
    ],
    "verified": true,
    "description": "Small fixes for HELLDIVERS (2015), for the [Obsidian](https://github.com/Alomare/ObsidianLauncher) mod manager.\n\nObsidian Patches removes the black bars on wide screens, skips the intro, the login screen and the planet scans, speeds up the mission end, pauses the game in solo missions, and fixes the recoil and sprint animations and the laser beams left hanging in the air. Accessibility options make gamepads easier on touch screens and handhelds, for player 1 or every local player: sprint and fire at the edge of the sticks, driving with one stick, and stratagem codes on the right stick.\n\n## How to use\n\nObsidian Patches comes with Obsidian, in the Obsidian Kit, switched on. Each fix is an option in Obsidian and takes effect at the next launch. All of them but **Skip intro** and **Skip login screen** can also be changed in game, under **Mods** in the pause menu, and apply at once.",
-   "version": "1.15.0",
+   "version": "1.16.0",
    "early": false,
    "scope": "client",
    "secondary_scopes": [],
    "requires": [
     "obsidian.api"
    ],
-   "options": 20,
+   "options": 23,
    "option_list": [
     {
      "label": "Skip intro",
@@ -148,8 +148,13 @@
      "group": "skips"
     },
     {
-     "label": "Expedite mission end",
-     "description": "Faster gives each results screen about a second. Instant skips to the last one. Rewards are saved either way.",
+     "label": "Auto-skip mission end",
+     "description": "2 second phases gives each results screen about two seconds. Instant skips to the last one. Rewards are saved either way.",
+     "group": "skips"
+    },
+    {
+     "label": "Manually skip mission end",
+     "description": "Pressing interact (E) or dive (Space) ends the current results screen at once, on keyboards and gamepads. Rewards are saved either way.",
      "group": "skips"
     },
     {
@@ -214,17 +219,27 @@
     },
     {
      "label": "Right stick edge fire",
-     "description": "On gamepads, the right stick pushed all the way holds fire: on foot, at vehicle guns, and in the Bastion with One stick driving on. In exosuits, the Obsidian fires both autocannons, the Lumberer fires the flamethrower from 70% of a full tilt and the cannon at the edge, and the Patriot fires the minigun, plus one missile for each quick flick to the edge and back.",
+     "description": "On gamepads, the right stick pushed all the way holds fire: on foot, at vehicle guns, and in the Bastion with One stick driving on. In exosuits, the Obsidian fires both autocannons, the Lumberer fires the flamethrower from 70% of a full tilt and the cannon at the edge, and the Patriot fires the minigun, plus one missile for each quick flick to the edge and back. Off on the ship, and while Eyes of Liberty steers the view.",
      "group": "accessibility"
     },
     {
      "label": "One stick driving",
-     "description": "On gamepads, the left stick drives the APC, HAV, Hammer and Bastion: up and down to accelerate and reverse, left and right to turn.",
+     "description": "On gamepads, the left stick drives the APC, HAV, Hammer and Bastion: pushed anywhere in the upper half it drives ahead and anywhere in the lower half it reverses, turning toward the side it leans to.",
      "group": "accessibility"
     },
     {
      "label": "Right stick stratagems",
-     "description": "On gamepads, while the stratagem button is held, each flick of the right stick enters one arrow of the code.",
+     "description": "On gamepads, while the stratagem button is held, each flick of the right stick enters one arrow of the code. Off while Eyes of Liberty steers the view.",
+     "group": "accessibility"
+    },
+    {
+     "label": "Face button stratagems",
+     "description": "On gamepads, while the stratagem button is held, the four face buttons enter the code: Y or Triangle up, A or Cross down, X or Square left, B or Circle right.",
+     "group": "accessibility"
+    },
+    {
+     "label": "Reload when empty",
+     "description": "Reloads the weapon in hand once the magazine runs out. One Round reloads guns that keep a round in the chamber with one round left, so the magazine ends up one round fuller. An interrupted reload is not tried again.",
      "group": "accessibility"
     }
    ],
@@ -252,13 +267,19 @@
    ],
    "repo": "Alomare/ObsidianPatches",
    "stars": 0,
-   "downloads": 1948,
+   "downloads": 1994,
    "kit": true,
    "icon": "img/obsidian-qol-icon-6bb7fca71d.jpg",
    "banner": null,
-   "released": "2026-12-05",
+   "released": "2026-12-08",
    "added": "2026-10-30",
    "versions": [
+    {
+     "version": "1.16.0",
+     "date": "2026-12-08",
+     "channel": "stable",
+     "notes": "- Changed: Split **Expedite mission end** into **Auto-skip mission end** and **Manually skip mission end**. Choices made for the old option were not carried over. Results screens no longer go faster by default, where before **Faster** was the default; **Manually skip mission end** is on by default instead.\n- New: **Auto-skip mission end**, off by default. **2 second phases** gives each results screen about two seconds, where **Faster** gave about one. **Instant** skips to the last screen, as before.\n- New: **Manually skip mission end**, on by default. Pressing interact (E) or dive (Space), or the matching gamepad buttons, ends the current results screen at once.\n- Changed: **One stick driving** now drives ahead with the stick pushed anywhere in the upper half and reverses with it anywhere in the lower half, as hard as it is pushed. Before, sideways pushes only turned, so accelerating or reversing while turning needed the stick pushed up or down as well.\n- Changed: **One stick driving** drifted off course when Eyes of Liberty was on. Now it holds the course the stick points to.\n- Changed: **Right stick edge fire** stopped sprinting on the ship, where nothing can be fired. Now it does nothing on the ship, and stays off while Eyes of Liberty steers the view.\n- Changed: **Right stick stratagems** now stays off while Eyes of Liberty steers the view, since the right stick turns the view there.\n- New: **Face button stratagems**, off by default. On gamepads, while the stratagem button is held, Y or Triangle enters up, A or Cross down, X or Square left and B or Circle right. Meanwhile those buttons do not dive, interact, melee or switch weapons.\n- New: **Reload when empty**, off by default. **Full Empty** reloads the weapon in hand once the magazine runs out. **One Round** reloads guns that keep a round in the chamber with one round left. An interrupted reload is not tried again."
+    },
     {
      "version": "1.15.0",
      "date": "2026-12-05",
@@ -312,12 +333,6 @@
      "date": "2026-11-04",
      "channel": "stable",
      "notes": "- Removed: **Dynamic input switch**. Keyboard, mouse and gamepad together clashed in menus such as the galaxy map."
-    },
-    {
-     "version": "1.10.1",
-     "date": "2026-11-04",
-     "channel": "stable",
-     "notes": "- Changed: with **Dynamic input switch** on, logging in reaches the ship again. The join a gamepad's press asks for waited for the hold, and so did the request that adds the first player when a session starts, which left the ship without a Helldiver and returned to the main menu. Only the press waits now."
     }
    ],
    "repo_id": 1440240587
@@ -349,7 +364,7 @@
    "option_groups": [],
    "repo": "Alomare/ObsidianTrainer",
    "stars": 0,
-   "downloads": 1929,
+   "downloads": 1974,
    "kit": true,
    "icon": "img/obsidian-trainer-icon-717943693e.jpg",
    "banner": null,
@@ -506,7 +521,7 @@
    "option_groups": [],
    "repo": "Alomare/HD1-BetterHUD",
    "stars": 3,
-   "downloads": 715,
+   "downloads": 720,
    "kit": false,
    "icon": "img/alomare-betterhud-icon-f8848148c9.jpg",
    "banner": "img/alomare-betterhud-banner-249c90315b.jpg",
@@ -603,7 +618,7 @@
    "option_groups": [],
    "repo": "Alomare/HD1-PhotoMode",
    "stars": 1,
-   "downloads": 83,
+   "downloads": 84,
    "kit": false,
    "icon": "img/alomare-photomode-icon-2a2b0ea7c2.jpg",
    "banner": "img/alomare-photomode-banner-45d6d42c2d.jpg",
@@ -750,7 +765,7 @@
    "option_groups": [],
    "repo": "Alomare/HD1-EnhancedVisuals",
    "stars": 1,
-   "downloads": 478,
+   "downloads": 483,
    "kit": false,
    "icon": "img/alomare-enhancedvisuals-icon-1f9486e80a.jpg",
    "banner": "img/alomare-enhancedvisuals-banner-8479c5978f.jpg",
@@ -811,7 +826,7 @@
     "yukiorsrs"
    ],
    "verified": true,
-   "description": "A third person camera for HELLDIVERS (2015), for the [Obsidian](https://github.com/Alomare/ObsidianLauncher) mod manager. Formerly Unleashed Camera, and before that Integrated Third Person: remove either one when installing this mod. Based on [Third Person Camera (HD2 Style)](https://github.com/yukiorsrs/third-person-camera-helldivers) by **yukiorsrs**, rebuilt with permission from the author so other mods keep working beside it.\n\nThe camera follows the Helldiver over the shoulder on foot, in vehicles and on the ship. Shots go where the weapon points, and the weapon swings onto the crosshair while aiming or firing. Until then, the crosshair shows where the weapon points. Grenades and stratagems go where the crosshair points.\n\nThe view reaches farther, and the sky over the level is filled in. On screen:\n\n- A ring around the crosshair warns of nearby enemies.\n- A bar shows where hits come from, and the screen edges flash red when the Helldiver is hurt.\n- A compass at the top shows the way to objectives found on the map.\n- Off-screen stratagem beacons and allies show at the screen edge. Downed allies show in red.\n- A dashed line shows where a held grenade or stratagem ball would fly.\n\nThe ping key marks enemies, objectives, dropped support weapons or a spot on the ground for the squad. After a death, the camera stays on the body, then follows a living ally until the Helldiver is back. After extraction, it rides the shuttle out.\n\nThird Person Camera replaces 28 game scripts, so mods that change the same parts of the game stop working with it. Eyes of Liberty replaces none: every change is a hook through Obsidian.\n\n## How to use\n\n**F8** switches between the top-down camera and third person. **H** swaps shoulders. **F** pings what the crosshair is on. The keys can be changed in Obsidian.\n\nOn gamepads, the right stick turns the camera and holding the left trigger aims. While aiming, the reload button throws grenades. Tapping the right stick swaps shoulders. While the death cam follows allies, left and right click switch between them.\n\n## Playing with others\n\nThe camera and everything on screen work in any lobby. 5 session features change the game for the whole lobby:\n\n- Ballistics revamp: every weapon reaches far, with damage falling off past the normal range of the weapon.\n- Far enemy detection.\n- Free movement.\n- Increased throw range.\n- Patrols stay in view.\n\nThese run only when every player runs Obsidian with the same mods, and switch off when anyone else joins. With all 5 off, the mod counts as a client mod.\n\nPings show only for teammates with the mod. Nothing goes to the game chat.\n\n## Known issues\n\n- Local co-op players share one screen, so the camera goes back to top-down while a second local player is in, and comes back after.\n- The mod stays off while Third Person Camera, Unleashed Camera or Integrated Third Person is installed.\n\nFirst person is in development, for separate beta versions.\n\nMod authors can read the camera state through `obsidian.import(\"alomare.eyesofliberty\")`: `active()`, `mode()`, `crosshair()` and `shoulder()`.",
+   "description": "A third person camera for HELLDIVERS (2015), for the [Obsidian](https://github.com/Alomare/ObsidianLauncher) mod manager. Formerly Unleashed Camera, and before that Integrated Third Person: remove either one when installing this mod. Based on [Third Person Camera (HD2 Style)](https://github.com/yukiorsrs/third-person-camera-helldivers) by **yukiorsrs**, rebuilt with permission from the author so other mods keep working beside it.\n\nThe camera follows the Helldiver over the shoulder on foot, in vehicles and on the ship. Shots go where the weapon points, and the weapon swings onto the crosshair while aiming or firing. Until then, the crosshair shows where the weapon points. Grenades and stratagems go where the crosshair points.\n\nThe view reaches farther, and the sky over the level is filled in. On screen:\n\n- A ring around the crosshair warns of nearby enemies.\n- A bar shows where hits come from, and the screen edges flash red when the Helldiver is hurt.\n- A compass at the top shows the way to objectives found on the map.\n- Off-screen stratagem beacons and allies show at the screen edge. Downed allies show in red.\n- A dashed line shows where a held grenade or stratagem ball would fly.\n\nThe ping key marks enemies, objectives, dropped support weapons or a spot on the ground for the squad. After a death, the camera stays on the body, then follows a living ally until the Helldiver is back. After extraction, it rides the shuttle out.\n\nThird Person Camera replaces 28 game scripts, so mods that change the same parts of the game stop working with it. Eyes of Liberty replaces none: every change is a hook through Obsidian.\n\n## How to use\n\n**F8** switches between the top-down camera and third person. **H** swaps shoulders. **F** pings what the crosshair is on. The keys can be changed in Obsidian.\n\nOn gamepads, the right stick turns the camera and holding the left trigger aims. While aiming, the reload button throws grenades. Tapping the left stick while aiming swaps shoulders; that click does not sprint. While the death cam follows allies, left and right click switch between them.\n\n## Playing with others\n\nThe camera and everything on screen work in any lobby. 5 session features change the game for the whole lobby:\n\n- Ballistics revamp: every weapon reaches far, with damage falling off past the normal range of the weapon.\n- Far enemy detection.\n- Free movement.\n- Increased throw range.\n- Patrols stay in view.\n\nThese run only when every player runs Obsidian with the same mods, and switch off when anyone else joins. With all 5 off, the mod counts as a client mod.\n\nPings show only for teammates with the mod. Nothing goes to the game chat.\n\n## Known issues\n\n- Local co-op players share one screen, so the camera goes back to top-down while a second local player is in, and comes back after.\n- The mod stays off while Third Person Camera, Unleashed Camera or Integrated Third Person is installed.\n\nFirst person is in development, for separate beta versions.\n\nMod authors can read the camera state through `obsidian.import(\"alomare.eyesofliberty\")`: `active()`, `mode()`, `crosshair()` and `shoulder()`.",
    "version": "1.2.4",
    "early": false,
    "scope": "session",
@@ -1143,7 +1158,7 @@
    ],
    "repo": "Alomare/HD1-EyesOfLiberty",
    "stars": 2,
-   "downloads": 1046,
+   "downloads": 1062,
    "kit": false,
    "icon": "img/alomare-eyesofliberty-icon-c0e5f7be9b.jpg",
    "banner": "img/alomare-eyesofliberty-banner-076933b3cf.jpg",
@@ -1537,7 +1552,7 @@
    ],
    "repo": "Alomare/HD1-CustomCrosshair",
    "stars": 1,
-   "downloads": 236,
+   "downloads": 242,
    "kit": false,
    "icon": "img/alomare-customcrosshair-icon-5505107ee9.jpg",
    "banner": "img/alomare-customcrosshair-banner-2ad3b014c3.jpg",
@@ -1629,7 +1644,7 @@
    "option_groups": [],
    "repo": "Alomare/HD1-HelldiversArcade",
    "stars": 1,
-   "downloads": 139,
+   "downloads": 143,
    "kit": false,
    "icon": null,
    "banner": null,
@@ -1689,7 +1704,7 @@
    "option_groups": [],
    "repo": "Alomare/HD1-SharedResupply",
    "stars": 0,
-   "downloads": 142,
+   "downloads": 144,
    "kit": false,
    "icon": "img/alomare-sharedresupply-icon-4189ebab04.jpg",
    "banner": "img/alomare-sharedresupply-banner-b02b0ba6d4.jpg",
@@ -1764,7 +1779,7 @@
    "option_groups": [],
    "repo": "Alomare/HD1-Stims",
    "stars": 1,
-   "downloads": 203,
+   "downloads": 205,
    "kit": false,
    "icon": "img/alomare-stims-icon-2b77c4ec7d.jpg",
    "banner": "img/alomare-stims-banner-7dcee03c58.jpg",
@@ -1823,7 +1838,7 @@
    "option_groups": [],
    "repo": "bbbEXE/Rank-Cap-500",
    "stars": 1,
-   "downloads": 50,
+   "downloads": 51,
    "kit": false,
    "icon": "img/rank-cap-500-icon-068ab55e2a.jpg",
    "banner": null,
