@@ -267,7 +267,7 @@
    ],
    "repo": "Alomare/ObsidianPatches",
    "stars": 0,
-   "downloads": 2061,
+   "downloads": 2062,
    "kit": true,
    "icon": "img/obsidian-qol-icon-6bb7fca71d.jpg",
    "banner": null,
@@ -521,7 +521,7 @@
    "option_groups": [],
    "repo": "Alomare/HD1-BetterHUD",
    "stars": 3,
-   "downloads": 729,
+   "downloads": 730,
    "kit": false,
    "icon": "img/alomare-betterhud-icon-f8848148c9.jpg",
    "banner": "img/alomare-betterhud-banner-249c90315b.jpg",
@@ -599,8 +599,8 @@
     "Alomare"
    ],
    "verified": true,
-   "description": "A photo mode for HELLDIVERS (2015), for the [Obsidian](https://github.com/Alomare/ObsidianLauncher) mod manager.\n\nPhoto Mode stops the mission, clears the HUD and hands you the camera. A control panel sets the lens, depth of field, filters, fog, time of day and sun, places up to 8 lights, and poses the Helldiver. Pictures are saved to `Pictures\\Helldivers`.\n\n## How to use\n\nPress **F7**, or pick **PHOTO MODE** in the pause menu, during a mission or on the ship. Press Esc or F7 to leave, and everything goes back as it was.\n\n| Key | What it does |\n|---|---|\n| W A S D, Q E | Move the camera |\n| Right mouse button | Look around |\n| Mouse wheel | Field of view, distance or zoom |\n| Shift, Alt | Faster, slower |\n| Left mouse button, twice | Focus on the point under the cursor |\n| P | Take a picture |\n| H | Hide or show the panel |\n\nP, H and F7 can be changed in the Keys tab of Photo Mode in Obsidian.\n\n## Known issues\n\n- With other players in the lobby, the game keeps running: pausing one game would split it from the others.\n- In exclusive fullscreen, pictures can come out black. Use borderless or windowed mode.\n- Photo Mode does not open while Third Person Camera is installed.",
-   "version": "1.6.4",
+   "description": "A photo mode for HELLDIVERS (2015), for the [Obsidian](https://github.com/Alomare/ObsidianLauncher) mod manager.\n\nPhoto Mode stops the mission, clears the HUD and hands you the camera. A control panel sets the lens, depth of field, filters, fog, time of day and sun, places up to 8 lights, and poses the Helldiver. A solid backdrop hides the level behind one flat color (green, blue, magenta, white, grey or black), for pictures to cut out. Pictures are saved to `Pictures\\Helldivers`.\n\n## How to use\n\nPress **F7**, or pick **PHOTO MODE** in the pause menu, during a mission or on the ship. Press Esc or F7 to leave, and everything goes back as it was.\n\n| Key | What it does |\n|---|---|\n| W A S D, Q E | Move the camera |\n| Right mouse button | Look around |\n| Mouse wheel | Field of view, distance or zoom |\n| Shift, Alt | Faster, slower |\n| Left mouse button, twice | Focus on the point under the cursor |\n| P | Take a picture |\n| H | Hide or show the panel |\n\nP, H and F7 can be changed in the Keys tab of Photo Mode in Obsidian.\n\n## Known issues\n\n- With other players in the lobby, the game keeps running: pausing one game would split it from the others.\n- In exclusive fullscreen, pictures can come out black. Use borderless or windowed mode.\n- Photo Mode does not open while Third Person Camera is installed.\n- With the Fix skies option on, the solid backdrop works in missions. Smoke and fire from the level, and tracers still in the air, stay in front of it.\n- Grey turns lighter or darker with the planet. The other backdrop colors are pure (green is 0, 255, 0).",
+   "version": "1.7.0",
    "early": false,
    "scope": "client",
    "secondary_scopes": [],
@@ -611,7 +611,7 @@
    "option_list": [
     {
      "label": "Fix skies",
-     "description": "Clears the part of the picture past the level, where the game leaves smears of old frames, and adds the skies of the Sky row. Takes effect at the next launch.",
+     "description": "Clears the part of the picture past the level, where the game leaves smears of old frames, and adds the skies and solid backdrops of the Light tab. Takes effect at the next launch.",
      "group": null
     }
    ],
@@ -622,9 +622,15 @@
    "kit": false,
    "icon": "img/alomare-photomode-icon-2a2b0ea7c2.jpg",
    "banner": "img/alomare-photomode-banner-45d6d42c2d.jpg",
-   "released": "2026-11-17",
+   "released": "2026-12-09",
    "added": "2026-11-04",
    "versions": [
+    {
+     "version": "1.7.0",
+     "date": "2026-12-09",
+     "channel": "stable",
+     "notes": "- New: added a solid backdrop to the Light tab. It hides the level behind one flat color (green, blue, magenta, white, grey or black), for pictures to cut out."
+    },
     {
      "version": "1.6.4",
      "date": "2026-11-17",
@@ -678,12 +684,6 @@
      "date": "2026-11-04",
      "channel": "stable",
      "notes": "- Added Photo Mode on the ship, from F7 or the pause menu. Lights, skies, the time of day, screen dust and cloud shadows come from mission content, so they are greyed out there, with the reason in the help line.\n- Changed the ship music to pause and come back after the delay."
-    },
-    {
-     "version": "1.1.0",
-     "date": "2026-11-04",
-     "channel": "stable",
-     "notes": "- Fixed mouse look, which was upside down. The cursor hides while looking.\n- Changed the ship music to keep playing through the pause.\n- Fixed the fog with a sky showing, which now reaches past the dome. A sky that cannot show writes the reason to the log.\n- Changed the screen dust layer to off by default.\n- Added markers with handles to drag placed lights, a three-point rig that lights the Helldiver, focus on the point under the cursor with a double click, and lens presets from 14 to 200 mm.\n- Changed the panel to open at the bottom right and to move, resize and scale, with icon tabs, a reset button and plainer labels.\n- Changed the key guide to a tidy box."
     }
    ],
    "repo_id": 1445134279
@@ -765,7 +765,7 @@
    "option_groups": [],
    "repo": "Alomare/HD1-EnhancedVisuals",
    "stars": 1,
-   "downloads": 495,
+   "downloads": 496,
    "kit": false,
    "icon": "img/alomare-enhancedvisuals-icon-1f9486e80a.jpg",
    "banner": "img/alomare-enhancedvisuals-banner-8479c5978f.jpg",
@@ -1158,7 +1158,7 @@
    ],
    "repo": "Alomare/HD1-EyesOfLiberty",
    "stars": 2,
-   "downloads": 1086,
+   "downloads": 1087,
    "kit": false,
    "icon": "img/alomare-eyesofliberty-icon-c0e5f7be9b.jpg",
    "banner": "img/alomare-eyesofliberty-banner-076933b3cf.jpg",
