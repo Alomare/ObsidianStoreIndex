@@ -39,7 +39,7 @@
    "option_groups": [],
    "repo": "Alomare/ObsidianAPI",
    "stars": 0,
-   "downloads": 3870,
+   "downloads": 3880,
    "kit": true,
    "icon": "img/obsidian-api-icon-976df8f8d5.jpg",
    "banner": null,
@@ -267,7 +267,7 @@
    ],
    "repo": "Alomare/ObsidianPatches",
    "stars": 0,
-   "downloads": 2399,
+   "downloads": 2406,
    "kit": true,
    "icon": "img/obsidian-qol-icon-6bb7fca71d.jpg",
    "banner": null,
@@ -364,7 +364,7 @@
    "option_groups": [],
    "repo": "Alomare/ObsidianTrainer",
    "stars": 0,
-   "downloads": 2088,
+   "downloads": 2093,
    "kit": true,
    "icon": "img/obsidian-trainer-icon-717943693e.jpg",
    "banner": null,
@@ -600,7 +600,7 @@
    ],
    "verified": true,
    "description": "A photo mode for HELLDIVERS (2015), for the [Obsidian](https://github.com/Alomare/ObsidianLauncher) mod manager.\n\nPhoto Mode stops the mission, clears the HUD and hands you the camera. A control panel sets the lens, depth of field, filters, fog, time of day and sun, places up to 8 lights, poses the Helldiver part by part and changes the Helldiver's equipment. A solid backdrop hides the level behind one flat color (green, blue, magenta, white, grey or black), for pictures to cut out. Pictures are saved to `Pictures\\Helldivers`.\n\n## How to use\n\nPress **F7**, or pick **PHOTO MODE** in the pause menu, during a mission or on the ship. Press Esc or F7 to leave: Photo Mode asks first, then everything goes back as it was. The question can be turned off on the Settings tab.\n\n| Key | What it does |\n|---|---|\n| W A S D, Q E | Move the camera |\n| Right mouse button | Look around |\n| Mouse wheel | Field of view, distance or zoom |\n| Shift, Alt | Faster, slower |\n| Left mouse button, twice | Focus on the point under the cursor |\n| P | Take a picture |\n| H | Hide or show the panel |\n| U | Undo the last change to a pose |\n\nP, H, U and F7 can be changed in the Keys tab of Photo Mode in Obsidian.\n\n## Posing\n\nThe Pose tab works with nobody else in the lobby. It shows handles on the Helldiver:\n\n- Drag a handle to move that part. Hands and feet pull the arm or leg along, the chest and head lean, and the hips move the body while the feet stay in place. The handle on the ground moves the whole Helldiver.\n- Click a handle to pick the part. Drag one of the three rings to turn the part, or use the sliders in the panel.\n- While dragging, the wheel pushes the part away or pulls it closer, and Alt moves it slower.\n- Set Handles to Cape to shape the cape. Let the cape hang drops the cape the way it would fall in the pose.\n- Pick a hand to get a shape and a slider for each finger. In a close view every finger has a handle: drag the handle to bend the finger or turn the finger to a side.\n- Mirroring, undo and saved poses are on the same tab. A game animation can be the start of a pose.\n\nClick a bot or an enemy in the picture to pose that one. Enemies have a handle on every joint: drag the end of a limb to pull the limb along, or the body to move the enemy. Click the player to go back.\n\nA saved pose can be written to the photo folder as a Lua file, to share or to use in a mod. `src/pose.lua` describes the format.\n\n## Equipment\n\nThe Helldiver tab shows any helmet, armor, cape and weapon from the game or from installed mods, owned or not. These changes are only on this screen: other players do not see them, nothing is saved, and the Helldiver's equipment returns when Photo Mode closes. Weapons can be changed in missions only.\n\n## Known issues\n\n- With other players in the lobby, the game keeps running: pausing one game would split it from the others.\n- In exclusive fullscreen, pictures can come out black. Use borderless or windowed mode.\n- Photo Mode does not open while Third Person Camera is installed.\n- With the Fix skies option on, the solid backdrop works in missions. Smoke and fire from the level, and tracers still in the air, stay in front of it.\n- Grey turns lighter or darker with the planet. The other backdrop colors are pure (green is 0, 255, 0).",
-   "version": "1.7.0",
+   "version": "1.8.0",
    "early": false,
    "scope": "client",
    "secondary_scopes": [],
@@ -618,13 +618,19 @@
    "option_groups": [],
    "repo": "Alomare/HD1-PhotoMode",
    "stars": 1,
-   "downloads": 122,
+   "downloads": 125,
    "kit": false,
    "icon": "img/alomare-photomode-icon-2a2b0ea7c2.jpg",
    "banner": "img/alomare-photomode-banner-45d6d42c2d.jpg",
-   "released": "2026-12-09",
+   "released": "2026-12-22",
    "added": "2026-11-04",
    "versions": [
+    {
+     "version": "1.8.0",
+     "date": "2026-12-22",
+     "channel": "stable",
+     "notes": "- New: added a Pose tab for posing the Helldiver by hand, with nobody else in the lobby. Drag the handles on the body to move the hands, feet, elbows, knees, hips, chest, head and cape, and drag the rings or use the sliders to turn a part. It has finger shapes, mirroring, undo (U), saved poses and pose files.\n- New: bots and enemies can be posed too, by clicking them in the picture. Enemies have handles on every joint, and can be moved, turned and resized.\n- New: each finger can be posed alone, with sliders under the picked hand and with handles on the fingers in a close view.\n- New: added equipment to the Helldiver tab. Any helmet, armor, cape, body type and weapon from the game or installed mods can be shown on the Helldiver or a bot, owned or not, until Photo Mode closes. Weapons can be changed in missions only.\n- New: Photo Mode asks before closing. The question can be turned off on the Settings tab.\n- Changed: the game's animations and the Helldiver's size, place and turn moved to the Pose tab.\n- Fixed: the cape follows the Helldiver's size, place and turn while the game is stopped."
+    },
     {
      "version": "1.7.0",
      "date": "2026-12-09",
@@ -678,12 +684,6 @@
      "date": "2026-11-04",
      "channel": "stable",
      "notes": "- Added a Film tab with grain, lens flare and light leak.\n- Added a Helldiver tab: visibility, poses from the game animations, size, place and turn.\n- Changed the tab icons to new ones drawn from shapes.\n- Changed the music to the exploring track of the mission.\n- Changed the sky to open matching the time of day.\n- Fixed Hide Helldivers, Sky brightness, lights drifting off the markers, and light numbers after a wipe."
-    },
-    {
-     "version": "1.2.0",
-     "date": "2026-11-04",
-     "channel": "stable",
-     "notes": "- Added Photo Mode on the ship, from F7 or the pause menu. Lights, skies, the time of day, screen dust and cloud shadows come from mission content, so they are greyed out there, with the reason in the help line.\n- Changed the ship music to pause and come back after the delay."
     }
    ],
    "repo_id": 1445134279
@@ -826,7 +826,7 @@
     "yukiorsrs"
    ],
    "verified": true,
-   "description": "A third person camera for HELLDIVERS (2015), for the [Obsidian](https://github.com/Alomare/ObsidianLauncher) mod manager. Formerly Unleashed Camera, and before that Integrated Third Person: remove either one when installing this mod. Based on [Third Person Camera (HD2 Style)](https://github.com/yukiorsrs/third-person-camera-helldivers) by **yukiorsrs**, rebuilt with permission from the author so other mods keep working beside it.\n\nThe camera follows the Helldiver over the shoulder on foot, in vehicles and on the ship. Shots go where the weapon points, and the weapon swings onto the crosshair while aiming or firing. Until then, the crosshair shows where the weapon points. Grenades and stratagems go where the crosshair points.\n\nThe view reaches farther, and the sky over the level is filled in. On screen:\n\n- A ring around the crosshair warns of nearby enemies.\n- A bar shows where hits come from, and the screen edges flash red when the Helldiver is hurt.\n- A compass at the top shows the way to objectives found on the map.\n- Off-screen stratagem beacons and allies show at the screen edge. Downed allies show in red.\n- A dashed line shows where a held grenade or stratagem ball would fly.\n\nThe ping key marks enemies, objectives, dropped support weapons or a spot on the ground for the squad. After a death, the camera stays on the body, then follows a living ally until the Helldiver is back. After extraction, it rides the shuttle out.\n\nThird Person Camera replaces 28 game scripts, so mods that change the same parts of the game stop working with it. Eyes of Liberty replaces none: every change is a hook through Obsidian.\n\n## How to use\n\n**F8** switches between the top-down camera and third person. **H** swaps shoulders. **F** pings what the crosshair is on. The keys can be changed in Obsidian.\n\nOn gamepads, the right stick turns the camera and holding the left trigger aims. While aiming, the reload button throws grenades. Tapping the left stick while aiming swaps shoulders; that click does not sprint. While the death cam follows allies, left and right click switch between them.\n\n## Playing with others\n\nThe camera and everything on screen work in any lobby. 5 session features change the game for the whole lobby:\n\n- Ballistics revamp: every weapon reaches far, with damage falling off past the normal range of the weapon.\n- Far enemy detection.\n- Free movement.\n- Increased throw range.\n- Patrols stay in view.\n\nThese run only when every player runs Obsidian with the same mods, and switch off when anyone else joins. With all 5 off, the mod counts as a client mod.\n\nPings show only for teammates with the mod. Nothing goes to the game chat.\n\n## Known issues\n\n- Local co-op players share one screen, so the camera goes back to top-down while a second local player is in, and comes back after.\n- The mod stays off while Third Person Camera, Unleashed Camera or Integrated Third Person is installed.\n\nFirst person is in development, for separate beta versions.\n\nMod authors can read the camera state through `obsidian.import(\"alomare.eyesofliberty\")`: `active()`, `mode()`, `crosshair()` and `shoulder()`.",
+   "description": "A third person camera for HELLDIVERS (2015), for the [Obsidian](https://github.com/Alomare/ObsidianLauncher) mod manager. Formerly Unleashed Camera, and before that Integrated Third Person: remove either one when installing this mod. Based on [Third Person Camera (HD2 Style)](https://github.com/yukiorsrs/third-person-camera-helldivers) by **yukiorsrs**, rebuilt with permission from the author so other mods keep working beside it.\n\nThe camera follows the Helldiver over the shoulder on foot, in vehicles and on the ship. Shots go where the weapon points, and the weapon swings onto the crosshair while aiming or firing. Until then, the crosshair shows where the weapon points. Grenades and stratagems go where the crosshair points.\n\nThe view reaches farther, and the sky over the level is filled in. The Super Destroyer hangs in the sky, and Eagle-1, made by [carloscavalo](https://github.com/carloscavalo), flies over airstrikes, napalm strikes, strafing runs and dive bombs. On screen:\n\n- A ring around the crosshair warns of nearby enemies.\n- A bar shows where hits come from, and the screen edges flash red when the Helldiver is hurt.\n- A compass at the top shows the way to objectives found on the map.\n- Off-screen stratagem beacons and allies show at the screen edge. Downed allies show in red.\n- A dashed line shows where a held grenade or stratagem ball would fly.\n\nThe ping key marks enemies, objectives, dropped support weapons or a spot on the ground for the squad. After a death, the camera stays on the body, then follows a living ally until the Helldiver is back. After extraction, it rides the shuttle out.\n\nThird Person Camera replaces 28 game scripts, so mods that change the same parts of the game stop working with it. Eyes of Liberty replaces none: every change is a hook through Obsidian.\n\n## How to use\n\n**F8** switches between the top-down camera and third person. **H** swaps shoulders. **F** pings what the crosshair is on. The keys can be changed in Obsidian.\n\nOn gamepads, the right stick turns the camera and holding the left trigger aims. While aiming, the reload button throws grenades. Tapping the left stick while aiming swaps shoulders; that click does not sprint. While the death cam follows allies, left and right click switch between them.\n\n## Split screen\n\nWith 2 to 4 players on one computer in third person, the screen splits in missions, and each player gets a view, a HUD and menus. On the ship, those players share the top-down camera. The options in Obsidian are:\n\n- Split screen: on by default. When it is off, those players share the top-down camera.\n- Layout for 2 players: side by side, or top and bottom.\n- Layout for 3 players: a large view for the first player, on top or at the bottom.\n- Layout for 4 players: a 2 x 2 grid or 4 columns.\n- Gap between views: 0 to 40 pixels.\n\n## Playing with others\n\nThe camera and everything on screen work in any lobby. 5 session features change the game for the whole lobby:\n\n- Ballistics revamp: every weapon reaches far, with damage falling off past the normal range of the weapon.\n- Far enemy detection.\n- Free movement.\n- Increased throw range.\n- Patrols stay in view.\n\nThese run only when every player runs Obsidian with the same mods, and switch off when anyone else joins. With all 5 off, the mod counts as a client mod.\n\nPings show only for teammates with the mod. Nothing goes to the game chat.\n\n## Known issues\n\n- In split screen, text chat, hints and subtitles show in every view, and sound is heard from the position of the first player.\n- The mod stays off while Third Person Camera, Unleashed Camera or Integrated Third Person is installed.\n\nFirst person is in development, for separate beta versions.\n\nMod authors can read the camera state through `obsidian.import(\"alomare.eyesofliberty\")`: `active()`, `mode()`, `crosshair()` and `shoulder()`.",
    "version": "1.2.4",
    "early": false,
    "scope": "session",
