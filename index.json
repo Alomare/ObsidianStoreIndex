@@ -39,7 +39,7 @@
    "option_groups": [],
    "repo": "Alomare/ObsidianAPI",
    "stars": 0,
-   "downloads": 3907,
+   "downloads": 3912,
    "kit": true,
    "icon": "img/obsidian-api-icon-976df8f8d5.jpg",
    "banner": null,
@@ -267,7 +267,7 @@
    ],
    "repo": "Alomare/ObsidianPatches",
    "stars": 0,
-   "downloads": 2420,
+   "downloads": 2424,
    "kit": true,
    "icon": "img/obsidian-qol-icon-6bb7fca71d.jpg",
    "banner": null,
@@ -364,7 +364,7 @@
    "option_groups": [],
    "repo": "Alomare/ObsidianTrainer",
    "stars": 0,
-   "downloads": 2097,
+   "downloads": 2098,
    "kit": true,
    "icon": "img/obsidian-trainer-icon-717943693e.jpg",
    "banner": null,
@@ -697,7 +697,7 @@
    ],
    "verified": true,
    "description": "Better graphics and extra visual effects for HELLDIVERS (2015), for the [Obsidian](https://github.com/Alomare/ObsidianLauncher) mod manager.\n\nThe mod turns on the ambient occlusion pass that the game ships but never runs. It adds sharpening and an ambient light effect, raises the resolution and distance of sun shadows, softens shadow edges, keeps detailed models at longer distances, and can render the scene above screen resolution.\n\n## How to use\n\nPress **F9** to switch between Enhanced Visuals and the plain game. The key can be changed in Obsidian.\n\nFor textures at 2x the size, see [Upscaled Textures](https://github.com/Alomare/HD1-UpscaledTextures), a separate mod that works with or without this one.\n\n## Known issues\n\n- Third Person Camera also uses F9. With both mods on, change one of the keys. Put Enhanced Visuals after Third Person Camera in the load order, or the shadow and render scale options do nothing.\n- A shadow resolution of 8192 takes 256 MB of video memory.",
-   "version": "1.2.0",
+   "version": "1.2.1",
    "early": false,
    "scope": "client",
    "secondary_scopes": [],
@@ -723,7 +723,7 @@
     },
     {
      "label": "Desert ambient light",
-     "description": "Ambient light in daytime missions on desert planets. Off by default, as the bright sand makes the picture too bright with it. Applies at once.",
+     "description": "Ambient light in missions on desert planets, except at night. Off by default, as the bright sand makes the picture too bright with it. Applies at once.",
      "group": null
     },
     {
@@ -765,13 +765,19 @@
    "option_groups": [],
    "repo": "Alomare/HD1-EnhancedVisuals",
    "stars": 1,
-   "downloads": 593,
+   "downloads": 594,
    "kit": false,
    "icon": "img/alomare-enhancedvisuals-icon-1f9486e80a.jpg",
    "banner": "img/alomare-enhancedvisuals-banner-8479c5978f.jpg",
-   "released": "2026-12-22",
+   "released": "2026-12-23",
    "added": "2026-11-07",
    "versions": [
+    {
+     "version": "1.2.1",
+     "date": "2026-12-23",
+     "channel": "stable",
+     "notes": "- Fixed: With Desert ambient light off, Ambient light stayed on in desert missions at dawn and dusk, which are as bright as the day. Now only desert missions at night keep it."
+    },
     {
      "version": "1.2.0",
      "date": "2026-12-22",
@@ -838,8 +844,8 @@
     "yukiorsrs"
    ],
    "verified": true,
-   "description": "A third person camera for HELLDIVERS (2015), for the [Obsidian](https://github.com/Alomare/ObsidianLauncher) mod manager. Formerly Unleashed Camera, and before that Integrated Third Person: remove either one when installing this mod. Based on [Third Person Camera (HD2 Style)](https://github.com/yukiorsrs/third-person-camera-helldivers) by **yukiorsrs**, rebuilt with permission from the author so other mods keep working beside it.\n\nThe camera follows the Helldiver over the shoulder on foot, in vehicles and on the ship. Shots go where the weapon points, and the weapon swings onto the crosshair while aiming or firing. Until then, the crosshair shows where the weapon points. Grenades and stratagems go where the crosshair points.\n\nThe view reaches farther, and the sky over the level is filled in. The Super Destroyer hangs in the sky, and Eagle-1, made by [carloscavalo](https://github.com/carloscavalo), flies over airstrikes, napalm strikes, strafing runs and dive bombs. On screen:\n\n- A ring around the crosshair warns of nearby enemies.\n- A bar shows where hits come from, and the screen edges flash red when the Helldiver is hurt.\n- A compass at the top shows the way to objectives found on the map.\n- Off-screen stratagem beacons and allies show at the screen edge. Downed allies show in red.\n- A dashed line shows where a held grenade or stratagem ball would fly.\n\nThe ping key marks enemies, objectives, dropped support weapons or a spot on the ground for the squad. After a death, the camera stays on the body, then follows a living ally until the Helldiver is back. After extraction, it rides the shuttle out.\n\nThird Person Camera replaces 28 game scripts, so mods that change the same parts of the game stop working with it. Eyes of Liberty replaces none: every change is a hook through Obsidian.\n\n## How to use\n\n**F8** switches between the top-down camera and third person. **H** swaps shoulders. **F** pings what the crosshair is on. The keys can be changed in Obsidian.\n\nOn gamepads, the right stick turns the camera and holding the left trigger aims. While aiming, the reload button throws grenades. Tapping the left stick while aiming swaps shoulders; that click does not sprint. While the death cam follows allies, left and right click switch between them.\n\n## Split screen\n\nWith 2 to 4 players on one computer in third person, the screen splits in missions, and each player gets a view, a HUD and menus. On the ship, those players share the top-down camera. The options in Obsidian are:\n\n- Split screen: on by default. When it is off, those players share the top-down camera.\n- Layout for 2 players: side by side, or top and bottom.\n- Layout for 3 players: a large view for the first player, on top or at the bottom.\n- Layout for 4 players: a 2 x 2 grid or 4 columns.\n- Gap between views: 0 to 40 pixels.\n\n## Playing with others\n\nThe camera and everything on screen work in any lobby. 5 session features change the game for the whole lobby:\n\n- Ballistics revamp: every weapon reaches far, with damage falling off past the normal range of the weapon.\n- Far enemy detection.\n- Free movement.\n- Increased throw range.\n- Patrols stay in view.\n\nThese run only when every player runs Obsidian with the same mods, and switch off when anyone else joins. With all 5 off, the mod counts as a client mod.\n\nPings show only for teammates with the mod. Nothing goes to the game chat.\n\n## Known issues\n\n- In split screen, text chat, hints and subtitles show in every view, and sound is heard from the position of the first player.\n- The mod stays off while Third Person Camera, Unleashed Camera or Integrated Third Person is installed.\n\nFirst person is in development, for separate beta versions.\n\nMod authors can read the camera state through `obsidian.import(\"alomare.eyesofliberty\")`: `active()`, `mode()`, `crosshair()` and `shoulder()`. `hold_view(unit)` keeps the view of a Helldiver still while a menu of your mod takes the mouse or the right stick, and `hold_view()` lets it go. `view_of(unit)` answers where the view of a Helldiver is in split screen: x, y, width and height in pixels.",
-   "version": "1.2.4",
+   "description": "A third person camera for HELLDIVERS (2015), for the [Obsidian](https://github.com/Alomare/ObsidianLauncher) mod manager. Formerly Unleashed Camera, and before that Integrated Third Person: remove either one when installing this mod. Based on [Third Person Camera (HD2 Style)](https://github.com/yukiorsrs/third-person-camera-helldivers) by **yukiorsrs**, rebuilt with permission from the author so other mods keep working beside it.\n\nThe camera follows the Helldiver over the shoulder on foot, in vehicles and on the ship. Shots go where the weapon points, and the weapon swings onto the crosshair while aiming or firing. Until then, the crosshair shows where the weapon points. Grenades and stratagems go where the crosshair points.\n\nThe view reaches farther, and the sky over the level is filled in. The Super Destroyer hangs in the sky, and Eagle-1, made by [carloscavalo](https://github.com/carloscavalo), flies over airstrikes, napalm strikes, strafing runs and dive bombs. On screen:\n\n- A ring around the crosshair warns of nearby enemies.\n- A bar shows where hits come from, and the screen edges flash red when the Helldiver is hurt.\n- A compass at the top shows the way to objectives found on the map.\n- Off-screen stratagem beacons and allies show at the screen edge. Downed allies show in red.\n- A dashed line shows where a held grenade or stratagem ball would fly.\n\nThe ping key marks enemies, objectives, dropped support weapons or a spot on the ground for the squad. After a death, the camera stays on the body, then follows a living ally until the Helldiver is back. After extraction, it rides the shuttle out.\n\nThird Person Camera replaces 28 game scripts, so mods that change the same parts of the game stop working with it. Eyes of Liberty replaces none: every change is a hook through Obsidian.\n\n## How to use\n\n**F8** switches between the top-down camera and third person. **H** swaps shoulders. **F** pings what the crosshair is on. The keys can be changed in Obsidian.\n\nOn gamepads, the right stick turns the camera and holding the left trigger aims. While aiming, the reload button throws grenades. Tapping the left stick while aiming swaps shoulders; that click does not sprint. While the death cam follows allies, left and right click switch between them.\n\nIn a mech, a turret or a gunner seat, the guns follow the view. With a controller, the left stick drives the tank: up and down for forward and back, left and right to turn.\n\n## Split screen\n\nWith 2 to 4 players on one computer in third person, the screen splits in missions, and each player gets a view, a HUD and menus. On the ship, those players share the top-down camera. The options in Obsidian are:\n\n- Split screen: on by default. When it is off, those players share the top-down camera.\n- Layout for 2 players: side by side, or top and bottom.\n- Layout for 3 players: a large view for the first player, on top or at the bottom.\n- Layout for 4 players: a 2 x 2 grid or 4 columns.\n- Gap between views: 0 to 40 pixels.\n\n## Playing with others\n\nThe camera and everything on screen work in any lobby. 5 session features change the game for the whole lobby:\n\n- Ballistics revamp: every weapon reaches far, with damage falling off past the normal range of the weapon.\n- Far enemy detection.\n- Free movement.\n- Increased throw range.\n- Patrols stay in view.\n\nThese run only when every player runs Obsidian with the same mods, and switch off when anyone else joins. With all 5 off, the mod counts as a client mod.\n\nPings show only for teammates with the mod. Nothing goes to the game chat.\n\n## Known issues\n\n- In split screen, text chat, hints and subtitles show in every view, and sound is heard from the position of the first player.\n- The mod stays off while Third Person Camera, Unleashed Camera or Integrated Third Person is installed.\n\nFirst person is in development, for separate beta versions.\n\nMod authors can read the camera state through `obsidian.import(\"alomare.eyesofliberty\")`: `active()`, `mode()`, `crosshair()` and `shoulder()`. `crosshairs()` answers one entry like that of `crosshair()` for each view on screen, with the Helldiver in `unit`; a mod that draws all of them calls `claim_crosshair(id, true)`. `hold_view(unit)` keeps the view of a Helldiver still while a menu of your mod takes the mouse or the right stick, and `hold_view()` lets it go. `view_of(unit)` answers where the view of a Helldiver is in split screen: x, y, width and height in pixels.",
+   "version": "1.3.0",
    "early": false,
    "scope": "session",
    "secondary_scopes": [
@@ -854,7 +860,7 @@
    "requires": [
     "obsidian.api"
    ],
-   "options": 53,
+   "options": 60,
    "option_list": [
     {
      "label": "Camera mode",
@@ -873,7 +879,7 @@
     },
     {
      "label": "Shoulder",
-     "description": "The side of the Helldiver the camera sits on. The swap key, or a tap of the right stick on a gamepad, changes it in a mission. A mech camera starts on the same side; in any vehicle the swap key moves the camera from left to the middle to right.",
+     "description": "The side of the Helldiver the camera sits on. The swap key, or on gamepads a tap of the left stick while aiming, changes it in a mission. A mech camera starts on the same side; in any vehicle the swap key moves the camera from left to the middle to right.",
      "group": "camera"
     },
     {
@@ -1013,12 +1019,17 @@
     },
     {
      "label": "Show view angle",
-     "description": "The line in the middle of the compass and the heading in degrees under it.",
+     "description": "The heading in degrees under the compass.",
      "group": "navigation"
     },
     {
      "label": "Pings",
      "description": "In third person, the ping key marks what the crosshair is on: ground, an enemy, an objective, a dropped support weapon or pack, an ammo box or a research sample, also while down, and after death until the camera moves to an ally. Teammates with the mod see the marker too and hear the chat sound; players without the mod see and hear nothing.",
+     "group": "navigation"
+    },
+    {
+     "label": "Ping controller button",
+     "description": "Held for a moment in third person, this button pings, for each player in split screen. On the d-pad it takes the place of the callout of that direction.",
      "group": "navigation"
     },
     {
@@ -1092,6 +1103,36 @@
      "group": "picture"
     },
     {
+     "label": "Eagle-1 flybys",
+     "description": "In third person during a mission, Eagle-1 flies over each airstrike, napalm strike, strafing run and dive bomb.",
+     "group": "picture"
+    },
+    {
+     "label": "Split screen",
+     "description": "With two or more players on one computer in third person, each player gets a view, a HUD and menus. Off, those players share the top-down camera.",
+     "group": "split"
+    },
+    {
+     "label": "Layout for 2 players",
+     "description": "How the screen splits for 2 players.",
+     "group": "split"
+    },
+    {
+     "label": "Layout for 3 players",
+     "description": "How the screen splits for 3 players. The first player gets the large view.",
+     "group": "split"
+    },
+    {
+     "label": "Layout for 4 players",
+     "description": "How the screen splits for 4 players.",
+     "group": "split"
+    },
+    {
+     "label": "Gap between views (px)",
+     "description": "Pixels of black between the views of a split screen. 0 leaves no gap.",
+     "group": "split"
+    },
+    {
      "label": "Ballistics revamp",
      "description": "Every weapon reaches as far as the farthest one, so targets far off in the third-person view can be hit. Past a weapon's own range, bullets lose damage over 15 m, down to a fifth, and keep that fifth beyond. Lasers keep their damage. Changes the shared game: off in lobbies with players who don't run it.",
      "group": "lobby"
@@ -1113,7 +1154,7 @@
     },
     {
      "label": "Patrols stay in view",
-     "description": "The game removes a patrol a few seconds after it leaves the top-down screen and brings it back, climbing out of the ground or dropping in, when it comes close again. Patrols within 100 m of a Helldiver now stay, and patrol enemies chasing a Helldiver stay out to 200 m. Enemies of an alarm or an objective wave, which the game removes 40 m from every Helldiver, stay out to 100 m. Kept enemies still count toward the limits of the game. New patrols still arrive only at the edge of the top-down screen, as in the game. Changes the shared game: off in lobbies with players who don't run it.",
+     "description": "The game removes a patrol a few seconds after it leaves the top-down screen and brings it back, climbing out of the ground or dropping in, when it comes close again. Patrols within 100 m of a Helldiver now stay, and patrol enemies chasing a Helldiver stay out to 200 m. Enemies of an alarm or an objective wave, which the game removes 40 m from every Helldiver, stay out to 100 m. Kept enemies still count toward the limits of the game. New patrols still come only past the edge of the top-down screen, as in the game, and in third person they climb out of the ground or drop in instead of appearing. Changes the shared game: off in lobbies with players who don't run it.",
      "group": "lobby"
     },
     {
@@ -1164,6 +1205,10 @@
      "label": "Picture"
     },
     {
+     "id": "split",
+     "label": "Split screen"
+    },
+    {
      "id": "lobby",
      "label": "Session features"
     }
@@ -1174,9 +1219,15 @@
    "kit": false,
    "icon": "img/alomare-eyesofliberty-icon-c0e5f7be9b.jpg",
    "banner": "img/alomare-eyesofliberty-banner-076933b3cf.jpg",
-   "released": "2026-12-04",
+   "released": "2026-12-23",
    "added": "2026-11-11",
    "versions": [
+    {
+     "version": "1.3.0",
+     "date": "2026-12-23",
+     "channel": "stable",
+     "notes": "- New: Split screen. In missions with 2 to 4 players on one computer in third person, each player gets a view, a HUD and menus. Before, the camera went back to top-down while a second local player was in.\n- New: Split screen options in Obsidian: a switch, the layouts for 2, 3 and 4 players, and the gap between views.\n- New: In third person, Eagle-1 flies over airstrikes, napalm strikes, strafing runs and dive bombs. The Eagle-1 flybys option switches this off. Made by carloscavalo.\n- Changed: On gamepads, a tap of the left stick while aiming swaps the camera shoulder, and that click does not sprint. Before, a tap of the right stick swapped it, also when melee was bound there.\n- Fixed: On the ship in third person, name tags and terminal prompts trailed the camera by a frame. Now they keep up with it.\n- Fixed: One error in the crosshair, ammo bar, fog, aim pose or loose weapon parts switched that part off until the game was restarted. Now the part starts again after a few seconds.\n- Fixed: After an error at the start of a mission, the planet's fog could stay on the ship and in the menus.\n- Fixed: The Super Destroyer in the sky, and the shots that come from it, could take the wrong side of the sky when a mission started.\n- Changed: The alarm stripes, enemy detection and weapon range take less work each frame.\n- New: The options, keys and session features in Obsidian now read in Brazilian Portuguese, Simplified Chinese, French, Spanish and Russian, following the language of Obsidian. Before, they were in English only.\n- New: The same options in the pause menu of the game now read in those languages too.\n- New: In split screen, the objective list, objective messages, stratagems on the way, hints and the alarm effect show once for everyone, over the whole screen.\n- New: While carrying a suitcase or leading civilians in third person, the bunker is bright yellow on the compass, with a dot in the middle of the compass and a line to the bunker.\n- New: Hold D-Pad Down on a controller to ping in third person, for each player in split screen. The Ping controller button option changes the button or turns it off.\n- New: Mods with a menu can hold the third person view still while the menu is open.\n- Changed: The outline of the compass is thinner, the same on all sides, nearly black and a little see-through.\n- New: In third person, the names over other Helldivers fade out near the crosshair, down to 10% with the crosshair on them.\n- Removed: The small line over the middle of the compass.\n- New: Each pull of the trigger with an empty magazine or an overheated laser shakes the ammo bar, as running dry does.\n- Changed: While carrying a suitcase in third person, the compass no longer shows the icon of that suitcase to the carrier.\n- Changed: In third person, patrols arrive with the spawn animation of their faction, such as digging out or dropping in, instead of appearing standing. The Keep patrols option switches this off.\n- New: In split screen, mods that draw a crosshair can draw one in every view.\n- New: In split screen, the camera sits farther back in the small views: both of two, the two smaller ones of three and all four. The large view of three keeps the distance of the options.\n- New: In split screen, the HUD, the compass, the crosshair and the marks around it get smaller as views are added, down to 80% of the full size.\n- Changed: In third person, the guns of a mech, a turret or a gunner seat follow the view all the time, and the crosshair always shows there. Before, both needed the fire or aim button held.\n- Changed: In third person with a controller, the left stick drives the tank: up and down for forward and back, left and right to turn. Before, each stick drove one track, and the right stick also turned the view.\n- Fixed: In third person, a vehicle that landed nearby knocked the camera as an explosion does.\n- Fixed: In third person with a controller, the left trigger did not fire the second gun of a mech or a tank, or reverse the APC."
+    },
     {
      "version": "1.2.4",
      "date": "2026-12-04",
@@ -1230,12 +1281,6 @@
      "date": "2026-11-21",
      "channel": "beta",
      "notes": "- New: Camera sideways distance option, the meters between the camera and the shoulder.\n- New: Hide stowed support weapon option, on by default. A support weapon on the back, such as the Dum-Dum, no longer blocks the view while another weapon is in hand.\n- New: The in-game settings open one page per group, so the list no longer runs off the screen. Needs Obsidian API 1.58.0 or later.\n- Changed: Every shot, laser beam and arc leaves along the way the weapon points. While aiming or firing, the weapon swings onto the crosshair, and the crosshair shows where the weapon points until it gets there.\n- Changed: A laser swings onto the crosshair more slowly while firing.\n- New: Weapon ergonomics option under Aiming, on by default. Off, shots go straight to the crosshair as before, and the weapon tilts up and down no faster than the Helldiver turns.\n- Changed: The ammo bar is 20 percent thinner and 10 percent more transparent.\n- Changed: Camera shake while firing a laser is 75 percent weaker.\n- Fixed: An Illuminate confusion turns the camera controls around too, not only movement and stratagems.\n- Fixed: The Helldiver no longer bends backward while holding a throw or switching weapons with the aim button held."
-    },
-    {
-     "version": "1.0.1",
-     "date": "2026-11-21",
-     "channel": "stable",
-     "notes": "- Fixed: The top-down view kept the longer throws and weapon range of the third-person view.\n- Fixed: A gamepad turns the view while another window is in front, so split-screen tools such as Nucleus Co-op work for every player.\n\n\n- Changed: on a gamepad in third person, holding the left trigger aims, and the right stick only turns the camera. While aiming, the reload button throws grenades instead of reloading."
     }
    ],
    "repo_id": 1452973821
@@ -1249,7 +1294,7 @@
    ],
    "verified": true,
    "description": "A crosshair mod for HELLDIVERS (2015), for the [Obsidian](https://github.com/Alomare/ObsidianLauncher) mod manager.\n\nCustom Crosshair replaces the aim cursor with a crosshair made of shapes, with separate looks for idle and aiming. Shape, size, gap, color, outline and shadow are all settings. A hitmarker flashes around the crosshair, with a sound, when your shots hurt or kill enemies.\n\n## How to use\n\nSettings are in the Options tab of Custom Crosshair in Obsidian, with a live preview. Changes apply at the next game launch.\n\nWith Eyes of Liberty, the crosshair shows where shots land. Turn off **Third person crosshair** to keep the game crosshair there instead. Turn off **First person crosshair** to hide the crosshair in the first person camera of the Eyes of Liberty beta.\n\n## Known issues\n\n- On controllers the game shows no cursor in the top-down view, so no crosshair shows there either.\n- Shots stopped by armor don't count as hits.",
-   "version": "1.0.1",
+   "version": "1.1.0",
    "early": false,
    "scope": "client",
    "secondary_scopes": [],
@@ -1564,13 +1609,19 @@
    ],
    "repo": "Alomare/HD1-CustomCrosshair",
    "stars": 1,
-   "downloads": 274,
+   "downloads": 275,
    "kit": false,
    "icon": "img/alomare-customcrosshair-icon-5505107ee9.jpg",
    "banner": "img/alomare-customcrosshair-banner-2ad3b014c3.jpg",
-   "released": "2026-11-20",
+   "released": "2026-12-23",
    "added": "2026-11-11",
    "versions": [
+    {
+     "version": "1.1.0",
+     "date": "2026-12-23",
+     "channel": "stable",
+     "notes": "- New: In the split screen of Eyes of Liberty, every player gets the crosshair in their view, with the fade, the spread gap, the laser spin and the hitmarker following that player. Before, only the first view had it. Needs Eyes of Liberty 1.3.0 or later.\n- New: In split screen, the crosshair and the hitmarker get smaller as views are added, with the rest of the HUD."
+    },
     {
      "version": "1.0.1",
      "date": "2026-11-20",
@@ -1624,12 +1675,6 @@
      "date": "2026-11-15",
      "channel": "stable",
      "notes": "- New: the crosshair fades out while sprinting in Integrated Third Person 0.6.0 and later.\n- New: First person crosshair option, for the first person camera of Integrated Third Person. Off leaves first person with no crosshair.\n- New: Laser spin option, on by default. While a laser weapon fires, the crosshair spins up to one turn a second, and winds down over about half a second once firing stops, ending upright.\n- Changed: new default look: a dot between shots, and a longer cross with a wider gap while aiming, both with a soft shadow. The hitmarker is smaller and thicker by default, and the kill mark a little bigger.\n- Fixed: with Aiming gap scales with spread, the gap stayed open after firing until the next shot, instead of closing as the spread recovers."
-    },
-    {
-     "version": "0.5.0",
-     "date": "2026-11-13",
-     "channel": "stable",
-     "notes": "- New: Idle length and Aiming length set how long each line is, 8 pixels by default. Circles, brackets and the chevron grow with it.\n- Changed: new default look. Idle is a faint white circle 3 pixels thick; aiming is a white cross 3 pixels thick with a thin outline and a soft shadow; hit marks are white and kill marks red, with no outline. Settings already saved stay as they are.\n- Changed: in third person with Integrated Third Person 0.4.2 or later, the aiming crosshair also shows while fire or a throw is held, as in the top-down view."
     }
    ],
    "repo_id": 1452974053
@@ -1753,7 +1798,7 @@
    ],
    "verified": true,
    "description": "The stims from HELLDIVERS 2, adapted to HELLDIVERS. Each Helldiver carries up to 2 stims by default (1 to 4 with the Maximum stim count option) and starts every drop and respawn with a full set. Ammo boxes give 2. Helldivers with full weapons can still pick up an ammo box for the stims.\n\nPress V to stim, or D-pad Up on a controller. Every local player can stim with the controller they play on. Helldivers raise the left fist, draw it back, stab the injector into the neck and push the plunger, standing, moving or prone. Each stim gives 4 seconds of endless stamina and 60 health per second, up to full health. Knockdowns, reloads, throws and melee attacks cancel the motion before the stim takes effect. Helldivers move at aiming speed during the injection, and the screen edges glow light blue while the stim lasts. The next stim can start once the 4 seconds are over. With no stims left, \"Out of stims!\" shows over the Helldiver.\n\nBy default, you can stim while downed to get back up and heal.\n\nStims also grant status effect immunity for their duration: no fire, poison, stun, slow or confusion, and any already on are cleared. Slows from water, snow and carried objectives still apply.\n\nPassive health regeneration is off, so health comes back through stims and other healing. The Autoinjector perk keeps the extra regeneration either way.\n\nThe loadout card shows a syringe next to the weapon, with one charge per stim. Charges are spent from the needle down. Other players see every stim and the stim count of every Helldiver.\n\n## Requirements\n\n- Obsidian API 1.57.0 or later.\n- Every player in the lobby needs the mod, with the same version and options.\n\n## Options\n\n| Option | Default | What it does |\n|---|---|---|\n| Maximum stim count | 2 | Stims each Helldiver carries and starts with (1 to 4). |\n| Preserve passive healing | Off | Keeps the slow health regeneration of the game. The Autoinjector perk bonus stays either way. |\n| Status effect immunity | On | No status effects while a stim lasts, except slows from water, snow and carried objectives. |\n| Allow downed stim | On | Downed Helldivers can stim to get back up and heal. |\n| Use a stim (controller) | D-pad Up | The controller button for a stim: any D-pad direction, the right stick pressed in, or off. |\n| Use a stim (key) | V | The stim key. Any controller button or combination can be set here too. |\n\n## Notes\n\n- The stim sound follows the SFX volume of the game. Stims of other players nearby play quieter.\n- In a mission, the stim button on the controller replaces the action the game has on it: D-pad Up no longer calls out \"Yes\". Stratagem input and menus keep the D-pad.\n- V is also the default push-to-talk key of the game. Change one of the two to keep them apart.\n- Other players see stims about 1 second late.",
-   "version": "1.0.1",
+   "version": "1.1.0",
    "early": false,
    "scope": "session",
    "secondary_scopes": [],
@@ -1783,21 +1828,27 @@
      "group": null
     },
     {
-     "label": "Stim sound volume",
-     "description": "How loud the stim sound plays. Other players' stims nearby play quieter.",
+     "label": "Use a stim (controller)",
+     "description": "The controller button that uses a stim. In a mission it replaces the action the game has on the same button: D-pad Up no longer calls out \"Yes\". Stratagem input keeps the D-pad.",
      "group": null
     }
    ],
    "option_groups": [],
    "repo": "Alomare/HD1-Stims",
    "stars": 1,
-   "downloads": 270,
+   "downloads": 271,
    "kit": false,
    "icon": "img/alomare-stims-icon-2b77c4ec7d.jpg",
    "banner": "img/alomare-stims-banner-7dcee03c58.jpg",
-   "released": "2026-12-02",
+   "released": "2026-12-23",
    "added": "2026-11-21",
    "versions": [
+    {
+     "version": "1.1.0",
+     "date": "2026-12-23",
+     "channel": "stable",
+     "notes": "- New: Controllers can stim, with D-pad Up by default. Every local player stims with the controller they play on, and the button can be changed in the options.\n- New: The options are translated to Brazilian Portuguese, Simplified Chinese, French, Spanish and Russian.\n- Changed: The stim motion has more steps: the fist draws back, the hit knocks the head and shoulders aside, the thumb pushes the plunger, and the arm eases back down.\n- Changed: The stim sound follows the SFX volume of the game.\n- Changed: The stim sound is 3 dB quieter.\n- Fixed: \"Out of stims!\" shows every character in Chinese.\n- Removed: Stim sound volume option."
+    },
     {
      "version": "1.0.1",
      "date": "2026-12-02",
