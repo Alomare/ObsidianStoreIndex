@@ -765,7 +765,7 @@
    "option_groups": [],
    "repo": "Alomare/HD1-EnhancedVisuals",
    "stars": 1,
-   "downloads": 594,
+   "downloads": 597,
    "kit": false,
    "icon": "img/alomare-enhancedvisuals-icon-1f9486e80a.jpg",
    "banner": "img/alomare-enhancedvisuals-banner-8479c5978f.jpg",
@@ -1215,7 +1215,7 @@
    ],
    "repo": "Alomare/HD1-EyesOfLiberty",
    "stars": 2,
-   "downloads": 1225,
+   "downloads": 1228,
    "kit": false,
    "icon": "img/alomare-eyesofliberty-icon-c0e5f7be9b.jpg",
    "banner": "img/alomare-eyesofliberty-banner-076933b3cf.jpg",
@@ -1294,7 +1294,7 @@
    ],
    "verified": true,
    "description": "A crosshair mod for HELLDIVERS (2015), for the [Obsidian](https://github.com/Alomare/ObsidianLauncher) mod manager.\n\nCustom Crosshair replaces the aim cursor with a crosshair made of shapes, with separate looks for idle and aiming. Shape, size, gap, color, outline and shadow are all settings. A hitmarker flashes around the crosshair, with a sound, when your shots hurt or kill enemies.\n\n## How to use\n\nSettings are in the Options tab of Custom Crosshair in Obsidian, with a live preview. Changes apply at the next game launch.\n\nWith Eyes of Liberty, the crosshair shows where shots land. Turn off **Third person crosshair** to keep the game crosshair there instead. Turn off **First person crosshair** to hide the crosshair in the first person camera of the Eyes of Liberty beta.\n\n## Known issues\n\n- On controllers the game shows no cursor in the top-down view, so no crosshair shows there either.\n- Shots stopped by armor don't count as hits.",
-   "version": "1.1.0",
+   "version": "1.1.1",
    "early": false,
    "scope": "client",
    "secondary_scopes": [],
@@ -1609,13 +1609,19 @@
    ],
    "repo": "Alomare/HD1-CustomCrosshair",
    "stars": 1,
-   "downloads": 275,
+   "downloads": 277,
    "kit": false,
    "icon": "img/alomare-customcrosshair-icon-5505107ee9.jpg",
    "banner": "img/alomare-customcrosshair-banner-2ad3b014c3.jpg",
    "released": "2026-12-23",
    "added": "2026-11-11",
    "versions": [
+    {
+     "version": "1.1.1",
+     "date": "2026-12-23",
+     "channel": "stable",
+     "notes": "- Changed: The blurred shadow of the crosshair takes far less work to draw, about a fifth of the shapes. It looks nearly the same."
+    },
     {
      "version": "1.1.0",
      "date": "2026-12-23",
@@ -1669,12 +1675,6 @@
      "date": "2026-11-15",
      "channel": "stable",
      "notes": "- Changed: the options name Unleashed Camera, the new name of Integrated Third Person."
-    },
-    {
-     "version": "0.6.0",
-     "date": "2026-11-15",
-     "channel": "stable",
-     "notes": "- New: the crosshair fades out while sprinting in Integrated Third Person 0.6.0 and later.\n- New: First person crosshair option, for the first person camera of Integrated Third Person. Off leaves first person with no crosshair.\n- New: Laser spin option, on by default. While a laser weapon fires, the crosshair spins up to one turn a second, and winds down over about half a second once firing stops, ending upright.\n- Changed: new default look: a dot between shots, and a longer cross with a wider gap while aiming, both with a soft shadow. The hitmarker is smaller and thicker by default, and the kill mark a little bigger.\n- Fixed: with Aiming gap scales with spread, the gap stayed open after firing until the next shot, instead of closing as the spread recovers."
     }
    ],
    "repo_id": 1452974053
@@ -1836,7 +1836,7 @@
    "option_groups": [],
    "repo": "Alomare/HD1-Stims",
    "stars": 1,
-   "downloads": 271,
+   "downloads": 274,
    "kit": false,
    "icon": "img/alomare-stims-icon-2b77c4ec7d.jpg",
    "banner": "img/alomare-stims-banner-7dcee03c58.jpg",
